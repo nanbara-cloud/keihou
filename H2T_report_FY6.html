@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>経営報告会資料 2026年度 第6期</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --text-sub: #555555;
+  --blue: #1A5BA6;
+  --blue-dark: #0A3D91;
+  --blue-light: #D6E4F7;
+  --red: #C0392B;
+  --red-dark: #8B0000;
+  --red-light: #FCE8E6;
+  --gray: #f4f5f7;
+  --border: #E0E4EA;
+  --accent: #F0A500;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* ===== NAVIGATION ===== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,255,255,0.96);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  backdrop-filter: blur(8px);
+}
+.nav-logo { font-weight: 700; font-size: 13px; color: var(--blue-dark); letter-spacing: 0.04em; }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { font-size: 12px; color: var(--text-sub); text-decoration: none; font-weight: 500; transition: color .2s; }
+.nav-links a:hover { color: var(--blue); }
+
+/* ===== SECTIONS ===== */
+section { padding: 100px 0; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+
+/* ===== COVER ===== */
+.cover {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #fff 0%, #EDF3FC 60%, #D6E4F7 100%);
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 80px 48px 48px;
+  position: relative; overflow: hidden;
+}
+.cover::before {
+  content: '';
+  position: absolute; top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(26,91,166,0.06) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.cover::after {
+  content: '';
+  position: absolute; bottom: -150px; left: -150px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(192,57,43,0.04) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.cover-inner { position: relative; z-index: 1; }
+.cover-eyebrow {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+  color: var(--blue); text-transform: uppercase;
+  background: var(--blue-light); padding: 6px 16px; border-radius: 20px;
+  margin-bottom: 32px;
+}
+.cover h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 900; letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.cover h1 span { color: var(--blue); }
+.cover-sub {
+  font-size: 18px; color: var(--text-sub); font-weight: 300;
+  margin-bottom: 48px;
+}
+.cover-meta {
+  display: flex; gap: 48px; justify-content: center;
+  flex-wrap: wrap;
+}
+.cover-meta-item { text-align: center; }
+.cover-meta-item .label { font-size: 11px; color: var(--text-sub); font-weight: 500; letter-spacing: 0.05em; margin-bottom: 4px; }
+.cover-meta-item .value { font-size: 15px; font-weight: 700; color: var(--text); }
+
+/* ===== SECTION HEADER ===== */
+.section-header { margin-bottom: 56px; }
+.section-tag {
+  display: inline-block;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--blue); background: var(--blue-light);
+  padding: 4px 12px; border-radius: 12px; margin-bottom: 14px;
+}
+.section-tag.red { color: var(--red); background: var(--red-light); }
+.section-tag.accent { color: #854D00; background: #FEF3C7; }
+.section-header h2 {
+  font-size: clamp(24px, 3vw, 40px); font-weight: 900; letter-spacing: -0.02em;
+  color: var(--text); margin-bottom: 12px;
+}
+.section-header p { font-size: 15px; color: var(--text-sub); font-weight: 300; }
+.divider { width: 48px; height: 4px; background: var(--blue); border-radius: 2px; margin: 16px 0 0; }
+.divider.red { background: var(--red); }
+
+/* ===== KPI CARDS ===== */
+.kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 48px; }
+.kpi-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 16px;
+  padding: 28px 24px; position: relative; overflow: hidden;
+  transition: transform .3s, box-shadow .3s;
+}
+.kpi-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+.kpi-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+}
+.kpi-card.budget::before { background: var(--blue); }
+.kpi-card.actual::before { background: var(--red); }
+.kpi-card.prev::before { background: #888; }
+.kpi-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--text-sub); margin-bottom: 12px; }
+.kpi-value {
+  font-size: 32px; font-weight: 900; letter-spacing: -0.03em;
+  line-height: 1;
+}
+.kpi-value.blue { color: var(--blue); }
+.kpi-value.red { color: var(--red); }
+.kpi-value.gray { color: #666; }
+.kpi-unit { font-size: 14px; font-weight: 400; margin-left: 4px; }
+.kpi-sub { font-size: 12px; margin-top: 10px; color: var(--text-sub); }
+.kpi-badge {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  padding: 3px 10px; border-radius: 10px;
+  margin-top: 8px;
+}
+.kpi-badge.plus { background: #EAF0FB; color: var(--blue-dark); }
+.kpi-badge.minus { background: var(--red-light); color: var(--red-dark); }
+
+/* ===== CHART AREA ===== */
+.chart-wrap {
+  background: #fff; border: 1px solid var(--border); border-radius: 20px;
+  padding: 32px; margin-bottom: 32px;
+}
+.chart-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 24px; }
+.chart-legend { display: flex; gap: 24px; margin-bottom: 20px; }
+.chart-legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-sub); }
+.legend-dot { width: 12px; height: 12px; border-radius: 3px; }
+
+/* ===== TWO-COL GRID ===== */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+/* ===== GOAL CARDS ===== */
+.goal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.goal-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 16px;
+  padding: 28px; position: relative; overflow: hidden;
+}
+.goal-card-label { font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 10px; }
+.goal-card-target { font-size: 22px; font-weight: 900; color: var(--text); margin-bottom: 16px; }
+.goal-card-target span { font-size: 13px; color: var(--text-sub); font-weight: 400; }
+.progress-bar-wrap { margin-bottom: 12px; }
+.progress-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-sub); margin-bottom: 6px; }
+.progress-bg { height: 10px; background: var(--gray); border-radius: 10px; overflow: hidden; }
+.progress-fill {
+  height: 100%; border-radius: 10px; width: 0;
+  transition: width 1.2s cubic-bezier(.25,.8,.25,1);
+}
+.progress-fill.blue { background: var(--blue); }
+.progress-fill.red-fill { background: var(--red); }
+.progress-fill.green { background: #27AE60; }
+.progress-fill.orange { background: var(--accent); }
+.goal-result { font-size: 13px; font-weight: 700; margin-top: 12px; }
+.goal-result .miss { color: var(--red-dark); }
+.goal-result .hit { color: #27AE60; }
+.goal-result .tbd { color: var(--accent); }
+.achievement-pct { font-size: 28px; font-weight: 900; }
+.achievement-pct.miss { color: var(--red); }
+.achievement-pct.hit { color: var(--blue-dark); }
+
+/* ===== REFLECTION ===== */
+.reflection-bg { background: var(--gray); }
+.reflection-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.reflection-card {
+  background: #fff; border-radius: 16px; padding: 32px;
+  border-left: 5px solid var(--red);
+}
+.reflection-icon { font-size: 28px; margin-bottom: 16px; }
+.reflection-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; color: var(--text); }
+.reflection-card p { font-size: 14px; color: var(--text-sub); line-height: 1.8; }
+
+/* ===== 6期 BUDGET ===== */
+.budget-bg { background: linear-gradient(180deg, #fff 0%, #EDF3FC 100%); }
+.budget-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; }
+.budget-kpi {
+  background: #fff; border: 1px solid var(--border); border-radius: 16px;
+  padding: 28px 24px;
+  border-top: 4px solid var(--blue);
+}
+.budget-kpi .label { font-size: 11px; font-weight: 700; color: var(--text-sub); letter-spacing: 0.08em; margin-bottom: 12px; }
+.budget-kpi .value { font-size: 28px; font-weight: 900; color: var(--blue); letter-spacing: -0.02em; }
+.budget-kpi .growth {
+  display: flex; align-items: center; gap: 6px;
+  margin-top: 10px; font-size: 12px; font-weight: 700;
+}
+.growth.up { color: var(--blue-dark); }
+.growth.down { color: var(--red-dark); }
+
+/* ===== TARGET ===== */
+.target-bg { background: #fff; }
+.target-big {
+  text-align: center; padding: 64px 48px;
+  background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
+  border-radius: 24px; color: white;
+}
+.target-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; margin-bottom: 16px; }
+.target-num { font-size: clamp(56px, 8vw, 100px); font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
+.target-num .yen { font-size: 0.4em; font-weight: 400; }
+.target-caption { font-size: 16px; margin-top: 16px; opacity: 0.85; font-weight: 300; }
+.target-note { font-size: 13px; margin-top: 8px; opacity: 0.6; }
+
+/* ===== PLAN CARDS ===== */
+.plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.plan-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 16px;
+  padding: 28px; transition: transform .3s, box-shadow .3s;
+}
+.plan-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+.plan-num {
+  font-size: 11px; font-weight: 700; color: var(--blue); background: var(--blue-light);
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+}
+.plan-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+.plan-card p { font-size: 13px; color: var(--text-sub); line-height: 1.8; }
+.plan-tag {
+  display: inline-block; font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 8px; margin-bottom: 10px;
+  background: var(--blue-light); color: var(--blue-dark);
+}
+
+/* ===== MVP ===== */
+.mvp-bg { background: var(--gray); }
+.mvp-card {
+  background: linear-gradient(135deg, #fff 0%, var(--blue-light) 100%);
+  border: 1px solid var(--border); border-radius: 24px;
+  padding: 56px; text-align: center; max-width: 500px; margin: 0 auto;
+  position: relative; overflow: hidden;
+}
+.mvp-card::before {
+  content: '★';
+  position: absolute; top: -20px; right: -20px;
+  font-size: 120px; opacity: 0.06; color: var(--blue);
+}
+.mvp-award {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.12em; color: #854D00; background: #FEF3C7;
+  padding: 6px 16px; border-radius: 20px; margin-bottom: 24px;
+}
+.mvp-name {
+  font-size: 48px; font-weight: 900; color: var(--blue-dark);
+  letter-spacing: -0.02em; margin-bottom: 12px;
+}
+.mvp-sub { font-size: 14px; color: var(--text-sub); font-weight: 300; }
+.mvp-note { font-size: 11px; color: var(--text-sub); margin-top: 20px; opacity: 0.7; }
+
+/* ===== TABLE ===== */
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th {
+  background: var(--gray); padding: 10px 14px; text-align: center;
+  font-weight: 700; font-size: 11px; color: var(--text-sub); letter-spacing: 0.04em;
+  border-bottom: 2px solid var(--border);
+}
+.data-table th:first-child { text-align: left; }
+.data-table td {
+  padding: 10px 14px; text-align: right; border-bottom: 1px solid var(--border);
+}
+.data-table td:first-child { text-align: left; font-weight: 500; }
+.data-table tr:last-child td { border-bottom: none; font-weight: 700; background: #f8fafd; }
+.cell-blue { color: var(--blue); font-weight: 700; }
+.cell-red { color: var(--red); font-weight: 700; }
+.cell-plus { color: var(--blue-dark); font-weight: 700; }
+.cell-minus { color: var(--red-dark); font-weight: 700; }
+
+/* ===== ANIMATIONS ===== */
+.fade-up {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.fade-up-delay-1 { transition-delay: .1s; }
+.fade-up-delay-2 { transition-delay: .2s; }
+.fade-up-delay-3 { transition-delay: .3s; }
+.fade-up-delay-4 { transition-delay: .4s; }
+
+/* ===== TABLE OF CONTENTS ===== */
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.toc-item {
+  display: flex; align-items: center; gap: 20px;
+  background: #fff; border: 1px solid var(--border); border-radius: 14px;
+  padding: 22px 24px; text-decoration: none; color: inherit;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+  cursor: pointer;
+}
+.toc-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+  border-color: var(--blue);
+}
+.toc-item:hover .toc-arrow { color: var(--blue); transform: translateX(4px); }
+.toc-num {
+  flex: 0 0 44px; height: 44px;
+  background: var(--blue-light); color: var(--blue-dark);
+  border-radius: 12px; font-size: 14px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  letter-spacing: 0.02em;
+}
+.toc-body { flex: 1; }
+.toc-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.toc-desc { font-size: 12px; color: var(--text-sub); line-height: 1.5; }
+.toc-arrow {
+  flex: 0 0 auto; font-size: 16px; color: var(--border);
+  transition: color .25s, transform .25s;
+}
+@media (max-width: 768px) { .toc-grid { grid-template-columns: 1fr; } }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--text); color: rgba(255,255,255,0.6);
+  text-align: center; padding: 32px;
+  font-size: 12px; letter-spacing: 0.04em;
+}
+
+/* ===== FUTURISTIC PLAN ANIMATIONS ===== */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: .6; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes float-up {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes glow-text {
+  0%,100% { text-shadow: 0 0 20px rgba(255,255,255,0.3); }
+  50% { text-shadow: 0 0 40px rgba(255,255,255,0.7), 0 0 80px rgba(100,180,255,0.4); }
+}
+@keyframes border-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes particle-float {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: .7; }
+  33% { transform: translateY(-30px) translateX(15px) rotate(120deg); opacity: .4; }
+  66% { transform: translateY(-15px) translateX(-10px) rotate(240deg); opacity: .6; }
+  100% { transform: translateY(0) translateX(0) rotate(360deg); opacity: .7; }
+}
+@keyframes data-stream {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: .5; }
+  90% { opacity: .5; }
+  100% { transform: translateY(200%); opacity: 0; }
+}
+.plan-card-futuristic {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 16px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .3s, background .3s;
+}
+.plan-card-futuristic::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+.plan-card-futuristic:hover {
+  background: rgba(255,255,255,0.13);
+  transform: translateY(-4px);
+}
+.plan-card-futuristic .card-icon {
+  font-size: 36px;
+  margin-bottom: 14px;
+  display: block;
+  animation: float-up 3s ease-in-out infinite;
+}
+.plan-section-particles {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+}
+.particle {
+  position: absolute;
+  width: 3px; height: 3px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 50%;
+}
+.scanline-overlay {
+  position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255,255,255,0.015) 2px,
+    rgba(255,255,255,0.015) 4px
+  );
+}
+.glow-num {
+  animation: glow-text 2.5s ease-in-out infinite;
+}
+.data-stream-wrap {
+  position: absolute; top: 0; right: 40px; width: 1px; height: 100%;
+  overflow: hidden; pointer-events: none;
+}
+.data-stream-line {
+  position: absolute; top: 0; left: 0; right: 0;
+  color: rgba(100,200,255,0.25); font-size: 9px;
+  font-family: monospace; line-height: 1.6; letter-spacing: .05em;
+  animation: data-stream 8s linear infinite;
+}
+.gradient-border-card {
+  background: linear-gradient(135deg,rgba(255,255,255,0.12),rgba(255,255,255,0.04));
+  border-radius: 16px;
+  padding: 2px;
+  background-size: 200% 200%;
+  animation: border-flow 4s ease infinite;
+}
+.gradient-border-inner {
+  background: rgba(0,0,20,0.4);
+  border-radius: 14px;
+  padding: 26px;
+  height: 100%;
+}
+/* AI Platform Mockups */
+.ai-platform-tabs {
+  display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.ai-tab {
+  padding: 8px 20px; border-radius: 20px; font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: all .2s; border: 2px solid transparent;
+  display: flex; align-items: center; gap: 8px;
+}
+.ai-tab.active { border-color: currentColor; }
+.ai-mockup { display: none; }
+.ai-mockup.active { display: block; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .kpi-grid, .two-col, .goal-grid, .reflection-cards, .plan-grid, .budget-kpi-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .container { padding: 0 24px; }
+  section { padding: 64px 0; }
+}
+
+/* ===== SEPARATOR ===== */
+.section-sep { height: 1px; background: var(--border); max-width: 1100px; margin: 0 auto; }
+
+/* ===== NUMBER COMPARE ===== */
+.compare-row { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.compare-row:last-child { border-bottom: none; }
+.compare-label { flex: 0 0 120px; font-size: 13px; font-weight: 500; }
+.compare-bar-area { flex: 1; }
+.compare-bar-bg { height: 8px; background: var(--gray); border-radius: 8px; overflow: hidden; position: relative; }
+.compare-bar-budget { height: 100%; background: var(--blue-light); border-radius: 8px; }
+.compare-bar-actual { height: 100%; background: var(--red); border-radius: 8px; position: absolute; top: 0; left: 0; width: 0; transition: width 1.2s ease; }
+.compare-nums { flex: 0 0 auto; display: flex; gap: 16px; font-size: 12px; }
+.compare-nums .b { color: var(--blue); font-weight: 700; }
+.compare-nums .a { color: var(--red); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-logo">H2technology — 経営報告会 2026</div>
+  <div class="nav-links">
+    <a href="#toc">目次</a>
+    <a href="#fy5-results">第5期実績</a>
+    <a href="#fy5-goals">目標達成</a>
+    <a href="#fy5-reflection">振り返り</a>
+    <a href="#fy6-budget">第6期予算</a>
+    <a href="#fy6-plan">第6期計画</a>
+    <a href="#aio-market">AIO市場</a>
+    <a href="#event-market">外部施策</a>
+    <a href="#fy6-summary">第6期目標</a>
+    <a href="#mvp">MVP</a>
+  </div>
+</nav>
+
+<!-- COVER -->
+<section class="cover" id="top">
+  <div class="cover-inner">
+    <div class="cover-eyebrow">H2technology株式会社</div>
+    <h1>経営報告会資料<br><span>2026年度 — 第6期</span></h1>
+    <p class="cover-sub">第5期実績報告 &amp; 第6期予算・計画</p>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="label">対象期間</div>
+        <div class="value">FY2025.4 〜 FY2026.3</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">報告日</div>
+        <div class="value">2026年4月</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">事業部</div>
+        <div class="value">MEO事業部</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== TABLE OF CONTENTS ======================== -->
+<section id="toc" style="background:var(--gray); padding: 80px 0;">
+  <div class="container">
+    <div class="section-header fade-up" style="margin-bottom:48px;">
+      <div class="section-tag">CONTENTS</div>
+      <h2>目次</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="toc-grid fade-up">
+      <a href="#fy5-results" class="toc-item">
+        <div class="toc-num">01</div>
+        <div class="toc-body">
+          <div class="toc-title">第5期 稼働計画 &amp; 実績</div>
+          <div class="toc-desc">売上・売上総利益・営業利益の予実比較、月次・四半期グラフ</div>
+        </div>
+        <div class="toc-arrow">→</div>
+      </a>
+      <a href="#fy5-goals" class="toc-item">
+        <div class="toc-num">02</div>
+        <div class="toc-body">
+          <div class="toc-title">第5期 目標と達成率</div>
+          <div class="toc-desc">単月最高売上・累積予算・新規獲得・チャーンレートの評価</div>
+        </div>
+        <div class="toc-arrow">→</div>
+      </a>
+      <a href="#fy5-reflection" class="toc-item">
+        <div class="toc-num">03</div>
+        <div class="toc-body">
+          <div class="toc-title">第5期を振り返る — 反省点</div>
+          <div class="toc-desc">新規施策不足・外部依存予算の構造的課題</div>
+        </div>
+        <div class="toc-arrow">→</div>
+      </a>
+      <a href="#fy6-budget" class="toc-item">
+        <div class="toc-num">04</div>
+        <div class="toc-body">
+          <div class="toc-title">第6期 予算計画</div>
+          <div class="toc-desc">3指標の予算と第5期実績との成長率比較グラフ</div>
+        </div>
+        <div class="toc-arrow">→</div>
+      </a>
+      <a href="#fy6-goal" class="toc-item">
+        <div class="toc-num">05</div>
+        <div class="toc-body">
+          <div class="toc-title">第6期 目標</div>
+          <div class="toc-desc">売上単月1,200万まで"戻す"</div>
+        </div>
+        <div class="toc-arrow">→</div>
+      </a>
+      <a href="#fy6-plan" class="toc-item">
+        <div class="toc-num">06</div>
+        <div class="toc-body">
+          <div class="toc-title">第6期 計画（全3ページ）</div>
+          <div class="toc-desc">AI活用新プラン・外部施策強化・自社コンテンツ強化</div>
+        </div>
+        <div class="toc-arrow">→</div>
+      </a>
+      <a href="#aio-market" class="toc-item">
+        <div class="toc-num">07</div>
+        <div class="toc-body">
+          <div class="toc-title">AIOの市場</div>
+          <div class="toc-desc">AI検索の台頭・市場規模・H2technologyが狙う巨大機会</div>
+        </div>
+        <div class="toc-arrow">→</div>
+      </a>
+      <a href="#event-market" class="toc-item">
+        <div class="toc-num">08</div>
+        <div class="toc-body">
+          <div class="toc-title">ウェビナー・展示会の市場</div>
+          <div class="toc-desc">外部施策投資の根拠・事業部売上を伸ばす仕組み</div>
+        </div>
+        <div class="toc-arrow">→</div>
+      </a>
+      <a href="#fy6-summary" class="toc-item">
+        <div class="toc-num" style="background:linear-gradient(135deg,var(--blue-dark),var(--blue));color:#fff;">09</div>
+        <div class="toc-body">
+          <div class="toc-title">第6期 目標サマリー</div>
+          <div class="toc-desc">売上高・営業利益の最終目標を大きく表示</div>
+        </div>
+        <div class="toc-arrow">→</div>
+      </a>
+      <a href="#mvp" class="toc-item" style="grid-column: 1 / -1; max-width: 480px; margin: 0 auto; width: 100%;">
+        <div class="toc-num" style="background:var(--accent);color:#fff;">10</div>
+        <div class="toc-body">
+          <div class="toc-title">第5期 MVP</div>
+          <div class="toc-desc">最も事業貢献が大きかったメンバーの表彰</div>
+        </div>
+        <div class="toc-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== SECTION 1: 5期実績 ======================== -->
+<section id="fy5-results">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">SECTION 01</div>
+      <h2>第5期 稼働計画 &amp; 実績</h2>
+      <p>予算・実績・前年度実績の比較（MEO事業部 通期）</p>
+      <div class="divider"></div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card budget fade-up fade-up-delay-1">
+        <div class="kpi-label">売上高 — 第5期予算</div>
+        <div class="kpi-value blue"><span class="counter" data-target="14630">0</span><span class="kpi-unit">万円</span></div>
+        <div class="kpi-sub">通期目標値</div>
+      </div>
+      <div class="kpi-card actual fade-up fade-up-delay-2">
+        <div class="kpi-label">売上高 — 第5期実績</div>
+        <div class="kpi-value red"><span class="counter" data-target="13006">0</span><span class="kpi-unit">万円</span></div>
+        <div class="kpi-sub">達成率</div>
+        <div class="kpi-badge minus">▼ 88.9% 達成</div>
+      </div>
+      <div class="kpi-card prev fade-up fade-up-delay-3">
+        <div class="kpi-label">売上高 — 前年度（第4期）実績</div>
+        <div class="kpi-value gray"><span class="counter" data-target="14250">0</span><span class="kpi-unit">万円</span></div>
+        <div class="kpi-sub">前年比</div>
+        <div class="kpi-badge minus">▼ 91.3% （前年割れ）</div>
+      </div>
+    </div>
+
+    <!-- Monthly Chart -->
+    <div class="chart-wrap fade-up">
+      <div class="chart-title">📊 月次売上推移（予算 vs 実績）</div>
+      <div class="chart-legend">
+        <div class="chart-legend-item"><div class="legend-dot" style="background:var(--blue)"></div>予算</div>
+        <div class="chart-legend-item"><div class="legend-dot" style="background:var(--red)"></div>実績</div>
+        <div class="chart-legend-item"><div class="legend-dot" style="background:#ccc"></div>前年度実績</div>
+      </div>
+      <canvas id="monthlyChart" height="80"></canvas>
+    </div>
+
+    <!-- 3-KPI Detail Table -->
+    <div class="chart-wrap fade-up">
+      <div class="chart-title">💹 KPI 3指標サマリー（売上・売上総利益・営業利益）</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>指標</th>
+            <th>第5期予算</th>
+            <th>第5期実績</th>
+            <th>達成率</th>
+            <th>前年度実績</th>
+            <th>前年比</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>売上高</td>
+            <td class="cell-blue">14,630万円</td>
+            <td class="cell-red">13,006万円</td>
+            <td class="cell-minus">▼ 88.9%</td>
+            <td>14,250万円</td>
+            <td class="cell-minus">▼ 91.3%</td>
+          </tr>
+          <tr>
+            <td>売上総利益</td>
+            <td class="cell-blue">13,209万円</td>
+            <td class="cell-red">9,625万円</td>
+            <td class="cell-minus">▼ 72.9%</td>
+            <td>11,816万円</td>
+            <td class="cell-minus">▼ 81.4%</td>
+          </tr>
+          <tr>
+            <td>営業利益</td>
+            <td class="cell-blue">4,435万円</td>
+            <td class="cell-red">2,956万円</td>
+            <td class="cell-minus">▼ 66.7%</td>
+            <td>2,091万円</td>
+            <td class="cell-plus">▲ 141.4%</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:11px;color:#999;margin-top:12px">※ 第5期_MEO.xlsx概算データより。売上総利益・営業利益は10・11月一部未確定</p>
+    </div>
+
+    <!-- Quarterly Bar Chart -->
+    <div class="chart-wrap fade-up">
+      <div class="chart-title">📈 四半期別売上 予算 vs 実績</div>
+      <canvas id="quarterlyChart" height="70"></canvas>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- ======================== SECTION 2: 目標達成 ======================== -->
+<section id="fy5-goals">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag red">SECTION 02</div>
+      <h2>第5期 掲げた目標と結果</h2>
+      <p>4つのKPI目標に対する達成率ベースの評価</p>
+      <div class="divider red"></div>
+    </div>
+
+    <div class="goal-grid">
+      <!-- Goal 1 -->
+      <div class="goal-card fade-up fade-up-delay-1">
+        <div class="goal-card-label">目標①</div>
+        <div class="goal-card-target">単月最高売上<span>（目標値）</span></div>
+        <div class="achievement-pct miss">86.8%</div>
+        <div class="progress-bar-wrap" style="margin-top:12px">
+          <div class="progress-label">
+            <span>実績 1,215万円</span>
+            <span>目標 1,400万円</span>
+          </div>
+          <div class="progress-bg">
+            <div class="progress-fill red-fill" data-width="86.8"></div>
+          </div>
+        </div>
+        <div class="goal-result">
+          <span class="miss">✕ 未達</span> — 最高月：5月 <strong>1,215万円</strong>（▼185万）
+        </div>
+      </div>
+
+      <!-- Goal 2 -->
+      <div class="goal-card fade-up fade-up-delay-2">
+        <div class="goal-card-label">目標②</div>
+        <div class="goal-card-target">累積事業部売上予算<span>（目標値）</span></div>
+        <div class="achievement-pct miss">88.9%</div>
+        <div class="progress-bar-wrap" style="margin-top:12px">
+          <div class="progress-label">
+            <span>実績 1億3,006万円</span>
+            <span>目標 1億4,600万円</span>
+          </div>
+          <div class="progress-bg">
+            <div class="progress-fill red-fill" data-width="88.9"></div>
+          </div>
+        </div>
+        <div class="goal-result">
+          <span class="miss">✕ 未達</span> — 不足額 <strong>1,624万円</strong>
+        </div>
+      </div>
+
+      <!-- Goal 3 -->
+      <div class="goal-card fade-up fade-up-delay-3">
+        <div class="goal-card-label">目標③</div>
+        <div class="goal-card-target">新規獲得店舗数<span>（目標値）</span></div>
+        <div class="achievement-pct hit">107.5%</div>
+        <div class="progress-bar-wrap" style="margin-top:12px">
+          <div class="progress-label">
+            <span>実績 <strong>129店舗</strong></span>
+            <span>目標 120店舗</span>
+          </div>
+          <div class="progress-bg">
+            <div class="progress-fill green" data-width="100"></div>
+          </div>
+        </div>
+        <div class="goal-result">
+          <span class="hit">✓ 達成</span> — 目標120店舗に対し <strong>129店舗</strong>（+9店舗超過）
+        </div>
+      </div>
+
+      <!-- Goal 4 -->
+      <div class="goal-card fade-up fade-up-delay-4">
+        <div class="goal-card-label">目標④</div>
+        <div class="goal-card-target">全体チャーンレート<span>（目標値 2.5%以下）</span></div>
+        <div class="achievement-pct miss">通期平均<br style="display:block"><span style="font-size:28px;">3.28%</span></div>
+        <div class="progress-bar-wrap" style="margin-top:12px">
+          <div class="progress-label">
+            <span>実績 平均3.28%/月</span>
+            <span>目標 ≤ 2.5%/月</span>
+          </div>
+          <div class="progress-bg" style="position:relative;">
+            <div class="progress-fill red-fill" data-width="100"></div>
+            <div style="position:absolute;top:0;left:0;height:100%;width:76%;background:rgba(255,255,255,0.4);border-right:2px dashed rgba(255,255,255,0.9);border-radius:0;"></div>
+          </div>
+        </div>
+        <div class="goal-result">
+          <span class="miss">✕ 未達</span> — 目標2.5%まで▼0.78ポイント。ASP案件除外ベース
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text-sub);background:var(--gray);border-radius:8px;padding:8px 10px;line-height:1.6;">
+          月別：4月2.2% / 5月2.5% / 6月4.9% / 7月4.0% / 8月2.6% / 9月4.4% / 10月2.7% / 11月4.3% / 12月5.4% / 1月2.6% / 2月<strong style="color:#27AE60">1.7%</strong> / 3月2.0%
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- ======================== SECTION 3: 振り返り ======================== -->
+<section id="fy5-reflection" class="reflection-bg">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag red">SECTION 03</div>
+      <h2>第5期を振り返る — 反省点</h2>
+      <p>なぜ予算未達だったのか。次期へのインプット</p>
+      <div class="divider red"></div>
+    </div>
+
+    <div class="reflection-cards">
+      <div class="reflection-card fade-up fade-up-delay-1">
+        <div class="reflection-icon">📉</div>
+        <h3>新規を積み上げるための施策の不足</h3>
+        <p>
+          既存売上が安定推移した一方で、新規獲得を継続的に積み上げる施策が不足していた。
+          既存顧客の解約による自然減少分をカバーするだけの新規受注が確保できず、
+          下期にかけて月次売上が逓減するトレンドを招いた。
+          4月1,153万 → 3月991万という明確な下落傾向が第5期の課題を象徴している。
+        </p>
+      </div>
+      <div class="reflection-card fade-up fade-up-delay-2">
+        <div class="reflection-icon">🌊</div>
+        <h3>外部要因に頼った予算組</h3>
+        <p>
+          ASP案件・FBリード等の外部チャネルに依存した予算設計となっており、
+          それらの変動（アルゴリズム変更・広告効率の低下）が直接的に売上に影響した。
+          自社コントロール可能な売上源泉（紹介・自社コンテンツ経由等）の比率が低く、
+          外部環境の変化に対してリスクヘッジが十分ではなかった。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- ======================== SECTION 4: 6期予算 ======================== -->
+<section id="fy6-budget" class="budget-bg">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">SECTION 04</div>
+      <h2>第6期 予算計画</h2>
+      <p>第5期実績をベースとした成長計画。売上・売上総利益・営業利益の3指標</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="budget-kpi-grid">
+      <div class="budget-kpi fade-up fade-up-delay-1">
+        <div class="label">売上高 — 第6期予算</div>
+        <div class="value">13,579万円</div>
+        <div class="growth up">▲ +4.4% vs 第5期実績</div>
+        <div style="font-size:11px;color:#999;margin-top:6px">月次逓増設計・3月に大型案件計上</div>
+      </div>
+      <div class="budget-kpi fade-up fade-up-delay-2">
+        <div class="label">売上総利益 — 第6期予算</div>
+        <div class="value" style="color:#1A5BA6">11,849万円</div>
+        <div class="growth up">▲ +23.1% vs 第5期実績</div>
+        <div style="font-size:11px;color:#999;margin-top:6px">AIプラン展開で原価率改善・下期に向け粗利拡大</div>
+      </div>
+      <div class="budget-kpi fade-up fade-up-delay-3">
+        <div class="label">営業利益 — 第6期予算</div>
+        <div class="value" style="color:#1A5BA6">4,293万円</div>
+        <div class="growth up">▲ +45.2% vs 第5期実績</div>
+        <div style="font-size:11px;color:#999;margin-top:6px">販管費最適化・高単価案件強化で利益率向上</div>
+      </div>
+    </div>
+
+    <!-- Growth Chart -->
+    <div class="chart-wrap fade-up">
+      <div class="chart-title">📊 第5期実績 vs 第6期計画 — 売上高比較</div>
+      <div class="chart-legend">
+        <div class="chart-legend-item"><div class="legend-dot" style="background:var(--red)"></div>第5期実績</div>
+        <div class="chart-legend-item"><div class="legend-dot" style="background:var(--blue)"></div>第6期予算（計画）</div>
+      </div>
+      <canvas id="growthChart" height="80"></canvas>
+    </div>
+
+    <div class="chart-wrap fade-up">
+      <div class="chart-title">📋 5期実績 vs 6期計画 — 指標比較表</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>指標</th>
+            <th>第5期実績</th>
+            <th>第6期予算（計画）</th>
+            <th>成長率</th>
+            <th>備考</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>売上高</td>
+            <td class="cell-red">13,006万円</td>
+            <td class="cell-blue">13,579万円</td>
+            <td class="cell-plus">▲ +4.4%</td>
+            <td style="font-size:11px;color:#999">月次逓増・3月に大型案件計上</td>
+          </tr>
+          <tr>
+            <td>売上総利益</td>
+            <td class="cell-red">9,625万円</td>
+            <td class="cell-blue">11,849万円</td>
+            <td class="cell-plus">▲ +23.1%</td>
+            <td style="font-size:11px;color:#999">AIプラン展開で下期に粗利改善</td>
+          </tr>
+          <tr>
+            <td>営業利益</td>
+            <td class="cell-red">2,956万円</td>
+            <td class="cell-blue">4,293万円</td>
+            <td class="cell-plus">▲ +45.2%</td>
+            <td style="font-size:11px;color:#999">高単価シフト・販管費最適化</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:11px;color:#999;margin-top:10px">※ 事業部予算計画.xlsx より</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- ======================== SECTION 5: 6期目標 ======================== -->
+<section id="fy6-goal" class="target-bg">
+  <div class="container">
+    <div class="section-header fade-up" style="text-align:center;max-width:600px;margin:0 auto 48px;">
+      <div class="section-tag">SECTION 05</div>
+      <h2>第6期 目標</h2>
+      <p>1つの核心的なマイルストーン</p>
+      <div class="divider" style="margin:16px auto 0"></div>
+    </div>
+
+    <div class="target-big fade-up">
+      <div class="target-eyebrow">FY2026 Primary Goal</div>
+      <div class="target-num"><span class="yen">月売上</span>1,200万<span style="font-size:0.3em;font-weight:300">円</span></div>
+      <div class="target-caption">「売上単月1,200万まで <strong>"戻す"</strong>」</div>
+      <div class="target-note">第5期後半に失速したトレンドを反転させ、安定的に月1,200万円を継続できる体制を構築する</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- ======================== SECTION 6: 6期計画 イントロ ======================== -->
+<section id="fy6-plan" style="padding:80px 0 40px; background:#fff;">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag accent">SECTION 06</div>
+      <h2>第6期 計画</h2>
+      <p>目標達成に向けた3つの戦略軸</p>
+      <div class="divider" style="background:var(--accent)"></div>
+    </div>
+    <!-- Index -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;" class="fade-up">
+      <a href="#plan01" style="text-decoration:none;background:var(--gray);border-radius:12px;padding:20px 24px;display:flex;align-items:center;gap:16px;border:1px solid var(--border);transition:box-shadow .2s;" onmouseover="this.style.boxShadow='0 6px 24px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+        <span style="font-size:28px;font-weight:900;color:var(--blue);opacity:.25;line-height:1">01</span>
+        <span style="font-size:13px;font-weight:700;color:var(--text)">新プラン展開<br><span style="font-weight:400;color:var(--text-sub);font-size:11px">AI活用・収益構造改革</span></span>
+      </a>
+      <a href="#plan02" style="text-decoration:none;background:var(--gray);border-radius:12px;padding:20px 24px;display:flex;align-items:center;gap:16px;border:1px solid var(--border);transition:box-shadow .2s;" onmouseover="this.style.boxShadow='0 6px 24px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+        <span style="font-size:28px;font-weight:900;color:var(--blue);opacity:.25;line-height:1">02</span>
+        <span style="font-size:13px;font-weight:700;color:var(--text)">外部施策強化<br><span style="font-weight:400;color:var(--text-sub);font-size:11px">紹介・ウェビナー・展示会</span></span>
+      </a>
+      <a href="#plan03" style="text-decoration:none;background:var(--gray);border-radius:12px;padding:20px 24px;display:flex;align-items:center;gap:16px;border:1px solid var(--border);transition:box-shadow .2s;" onmouseover="this.style.boxShadow='0 6px 24px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow=''">
+        <span style="font-size:28px;font-weight:900;color:var(--blue);opacity:.25;line-height:1">03</span>
+        <span style="font-size:13px;font-weight:700;color:var(--text)">自社コンテンツ強化<br><span style="font-weight:400;color:var(--text-sub);font-size:11px">Owned Mediaの確立</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== PLAN 01: フルページ ======================== -->
+<section id="plan01" style="min-height:100vh;background:linear-gradient(135deg,#020818 0%,#0A1628 40%,#0A3D91 100%);display:flex;align-items:center;padding:80px 0;position:relative;overflow:hidden;">
+  <div class="scanline-overlay"></div>
+  <!-- パーティクル -->
+  <div class="plan-section-particles" id="particles01"></div>
+  <!-- データストリーム -->
+  <div class="data-stream-wrap">
+    <div class="data-stream-line">AI OPTIMIZE<br>MEO+AIO<br>COST:0<br>MARGIN↑<br>LTV MAX<br>AUTO RUN<br>SCALE UP<br>AI OPTIMIZE<br>MEO+AIO<br>COST:0<br>MARGIN↑</div>
+  </div>
+  <!-- グロウ背景 -->
+  <div style="position:absolute;top:20%;left:10%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(26,91,166,0.2) 0%,transparent 70%);pointer-events:none;animation:pulse-ring 4s ease-out infinite;"></div>
+  <div style="position:absolute;bottom:10%;right:15%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(40,116,197,0.15) 0%,transparent 70%);pointer-events:none;animation:pulse-ring 4s ease-out infinite 2s;"></div>
+
+  <div class="container" style="position:relative;z-index:1;color:#fff;">
+    <div class="fade-up" style="display:flex;align-items:flex-start;gap:48px;flex-wrap:wrap;">
+      <div style="flex:0 0 auto;">
+        <div class="glow-num" style="font-size:120px;font-weight:900;line-height:1;color:rgba(255,255,255,0.1);letter-spacing:-0.05em;">01</div>
+      </div>
+      <div style="flex:1;min-width:300px;">
+        <div style="display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;background:rgba(26,91,166,0.4);border:1px solid rgba(100,180,255,0.4);padding:6px 16px;border-radius:20px;margin-bottom:24px;">
+          <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#64B4FF;animation:pulse-ring 1.5s ease-out infinite;"></span>
+          AI × 価格戦略
+        </div>
+        <h2 style="font-size:clamp(32px,4vw,56px);font-weight:900;letter-spacing:-0.02em;line-height:1.15;margin-bottom:32px;">新プランで展開<br>AI活用・収益構造改革</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:40px;">
+          <div class="plan-card-futuristic" style="animation-delay:.1s">
+            <span class="card-icon" style="animation-delay:0s">🤖</span>
+            <div style="font-size:15px;font-weight:700;margin-bottom:10px;">低単価プランの自動化</div>
+            <p style="font-size:13px;opacity:.8;line-height:1.8;">AIを活用し、低単価プランの対応コストをゼロに近づける。人手をかけずに大量処理できる仕組みを整備し、薄利案件でも利益が残る構造をつくる。</p>
+          </div>
+          <div class="plan-card-futuristic" style="animation-delay:.2s">
+            <span class="card-icon" style="animation-delay:.8s">💰</span>
+            <div style="font-size:15px;font-weight:700;margin-bottom:10px;">高単価・代行プランの強化</div>
+            <p style="font-size:13px;opacity:.8;line-height:1.8;">代行ニーズには従来より高単価で提供。AI活用による品質向上を訴求し、単価アップを正当化。原価率を下げながら粗利率を最大化する。</p>
+          </div>
+          <div class="plan-card-futuristic" style="animation-delay:.3s">
+            <span class="card-icon" style="animation-delay:1.6s">📈</span>
+            <div style="font-size:15px;font-weight:700;margin-bottom:10px;">「量」から「利益」へのシフト</div>
+            <p style="font-size:13px;opacity:.8;line-height:1.8;">売上件数を追うだけでなく、1件あたりの粗利を最大化する設計へ転換。LTVの高い顧客に集中し、事業部全体の収益体質を根本から改善する。</p>
+          </div>
+        </div>
+        <div style="background:linear-gradient(90deg,rgba(26,91,166,0.5),rgba(40,116,197,0.3));border:1px solid rgba(100,180,255,0.3);border-radius:12px;padding:20px 24px;display:flex;align-items:center;gap:16px;backdrop-filter:blur(4px);">
+          <span style="font-size:20px;">🎯</span>
+          <p style="font-size:14px;opacity:.95;line-height:1.7;margin:0;"><strong>期待効果：</strong>原価率改善により売上総利益率を向上。営業利益目標 <strong>4,293万円</strong> の達成基盤を構築する。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== PLAN 02: フルページ ======================== -->
+<section id="plan02" style="min-height:100vh;background:linear-gradient(135deg,#070d1a 0%,#0d1b2e 40%,#1a3a2e 100%);display:flex;align-items:center;padding:80px 0;position:relative;overflow:hidden;">
+  <div class="scanline-overlay"></div>
+  <div class="plan-section-particles" id="particles02"></div>
+  <div class="data-stream-wrap" style="right:80px;">
+    <div class="data-stream-line" style="animation-delay:-3s">WEBINAR<br>LEADS↑<br>REFERRAL<br>EXPO2026<br>REACH+<br>CONVERT<br>WEBINAR<br>LEADS↑<br>REFERRAL<br>EXPO2026</div>
+  </div>
+  <div style="position:absolute;top:15%;right:8%;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,rgba(240,165,0,0.12) 0%,transparent 70%);pointer-events:none;animation:pulse-ring 5s ease-out infinite;"></div>
+  <div style="position:absolute;bottom:20%;left:5%;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(26,91,166,0.1) 0%,transparent 70%);pointer-events:none;animation:pulse-ring 5s ease-out infinite 2.5s;"></div>
+
+  <div class="container" style="position:relative;z-index:1;color:#fff;">
+    <div class="fade-up" style="display:flex;align-items:flex-start;gap:48px;flex-wrap:wrap;">
+      <div style="flex:0 0 auto;">
+        <div class="glow-num" style="font-size:120px;font-weight:900;line-height:1;color:rgba(255,255,255,0.08);letter-spacing:-0.05em;">02</div>
+      </div>
+      <div style="flex:1;min-width:300px;">
+        <div style="display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;background:rgba(240,165,0,0.2);border:1px solid rgba(240,165,0,0.4);padding:6px 16px;border-radius:20px;margin-bottom:24px;color:#F0A500;">
+          <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#F0A500;animation:pulse-ring 1.5s ease-out infinite;"></span>
+          外部施策強化
+        </div>
+        <h2 style="font-size:clamp(32px,4vw,56px);font-weight:900;letter-spacing:-0.02em;line-height:1.15;margin-bottom:32px;">外部チャネル投資<br>紹介・ウェビナー・展示会</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:40px;">
+          <div class="plan-card-futuristic">
+            <span class="card-icon" style="animation-delay:0.4s">🤝</span>
+            <div style="font-size:15px;font-weight:700;margin-bottom:10px;">紹介ネットワークの整備</div>
+            <p style="font-size:13px;opacity:.8;line-height:1.8;">既存顧客・パートナーからの紹介制度を強化。成約率が最も高く、広告費不要のチャネルを仕組み化。信頼ベースの案件は解約率も低くLTVが高い。</p>
+          </div>
+          <div class="plan-card-futuristic">
+            <span class="card-icon" style="animation-delay:1.2s">💻</span>
+            <div style="font-size:15px;font-weight:700;margin-bottom:10px;">ウェビナーの定期開催</div>
+            <p style="font-size:13px;opacity:.8;line-height:1.8;">MEO・AIO等のテーマでウェビナーを定期開催。専門性を示しながらリードを獲得。<span style="color:#F0A500;font-weight:700">BtoB企業の59.8%</span>がウェビナーをリード獲得目的で活用（2025年調査）。</p>
+          </div>
+          <div class="plan-card-futuristic">
+            <span class="card-icon" style="animation-delay:2s">🏢</span>
+            <div style="font-size:15px;font-weight:700;margin-bottom:10px;">展示会への出展</div>
+            <p style="font-size:13px;opacity:.8;line-height:1.8;">BtoB企業の<span style="color:#F0A500;font-weight:700">52.3%</span>が前年に展示会を実施（最多施策）。オンラインでは届かない層との対面接点を作り、一度に大量の質の高いリードを獲得する。</p>
+          </div>
+        </div>
+        <div style="background:linear-gradient(90deg,rgba(240,165,0,0.2),rgba(240,165,0,0.08));border:1px solid rgba(240,165,0,0.35);border-radius:12px;padding:20px 24px;display:flex;align-items:center;gap:16px;">
+          <span style="font-size:20px;">🎯</span>
+          <p style="font-size:14px;opacity:.95;line-height:1.7;margin:0;color:#F0A500;"><strong>期待効果：</strong>FBリード依存から脱却し、自社でコントロール可能な複数の安定した流入経路を確立。新規売上の底上げで月次売上1,200万達成を支える。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== PLAN 03: フルページ ======================== -->
+<section id="plan03" style="min-height:100vh;background:linear-gradient(135deg,#050f0a 0%,#0d1f16 40%,#1b3a28 100%);display:flex;align-items:center;padding:80px 0;position:relative;overflow:hidden;">
+  <div class="scanline-overlay"></div>
+  <div class="plan-section-particles" id="particles03"></div>
+  <div class="data-stream-wrap" style="right:60px;">
+    <div class="data-stream-line" style="animation-delay:-6s">CONTENT<br>SEO+AIO<br>ORGANIC<br>INBOUND<br>OWNED<br>TRAFFIC↑<br>CONTENT<br>SEO+AIO<br>ORGANIC<br>INBOUND</div>
+  </div>
+  <div style="position:absolute;top:25%;left:5%;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(64,145,108,0.2) 0%,transparent 70%);pointer-events:none;animation:pulse-ring 4.5s ease-out infinite;"></div>
+  <div style="position:absolute;bottom:15%;right:10%;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(45,106,79,0.15) 0%,transparent 70%);pointer-events:none;animation:pulse-ring 4.5s ease-out infinite 2s;"></div>
+
+  <div class="container" style="position:relative;z-index:1;color:#fff;">
+    <div class="fade-up" style="display:flex;align-items:flex-start;gap:48px;flex-wrap:wrap;">
+      <div style="flex:0 0 auto;">
+        <div class="glow-num" style="font-size:120px;font-weight:900;line-height:1;color:rgba(255,255,255,0.08);letter-spacing:-0.05em;">03</div>
+      </div>
+      <div style="flex:1;min-width:300px;">
+        <div style="display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;background:rgba(64,145,108,0.25);border:1px solid rgba(64,145,108,0.5);padding:6px 16px;border-radius:20px;margin-bottom:24px;color:#6EE7B7;">
+          <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#6EE7B7;animation:pulse-ring 1.5s ease-out infinite;"></span>
+          自社コンテンツ
+        </div>
+        <h2 style="font-size:clamp(32px,4vw,56px);font-weight:900;letter-spacing:-0.02em;line-height:1.15;margin-bottom:32px;">自社コンテンツ強化<br>Owned Mediaの確立</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:40px;">
+          <div class="plan-card-futuristic">
+            <span class="card-icon" style="animation-delay:0.6s">🌐</span>
+            <div style="font-size:15px;font-weight:700;margin-bottom:10px;">サービスサイト強化</div>
+            <p style="font-size:13px;opacity:.8;line-height:1.8;">MEO・AIOサービスの訴求を強化したサービスサイトを継続運用。SEO・AIO対策を施し、検索・AI経由での自然流入を安定的に確保。</p>
+          </div>
+          <div class="plan-card-futuristic">
+            <span class="card-icon" style="animation-delay:1.4s">📰</span>
+            <div style="font-size:15px;font-weight:700;margin-bottom:10px;">MEOタイムズの継続</div>
+            <p style="font-size:13px;opacity:.8;line-height:1.8;">業界専門メディア「MEOタイムズ」の運用継続。専門情報の発信により業界内での認知・信頼を高め、問い合わせ案件の質を向上させる。</p>
+          </div>
+          <div class="plan-card-futuristic">
+            <span class="card-icon" style="animation-delay:2.2s">📩</span>
+            <div style="font-size:15px;font-weight:700;margin-bottom:10px;">問い合わせ案件の定常化</div>
+            <p style="font-size:13px;opacity:.8;line-height:1.8;">コンテンツ施策で月間一定数の問い合わせ案件を確保する目標を設定。広告費ゼロのオーガニック流入で、収益性の高い受注経路を構築する。</p>
+          </div>
+        </div>
+        <div style="background:linear-gradient(90deg,rgba(64,145,108,0.3),rgba(45,106,79,0.15));border:1px solid rgba(110,231,183,0.3);border-radius:12px;padding:20px 24px;display:flex;align-items:center;gap:16px;">
+          <span style="font-size:20px;">🎯</span>
+          <p style="font-size:14px;opacity:.95;line-height:1.7;margin:0;"><strong>期待効果：</strong>外部広告費に依存しない持続的な新規パイプラインを確立。獲得コストを下げ、営業利益の改善にも寄与する。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- ======================== SECTION 7: AIO市場 ======================== -->
+<section id="aio-market" style="min-height:100vh;background:#fff;display:flex;align-items:center;padding:80px 0;">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">SECTION 07</div>
+      <h2>AIOの市場 — 今、なぜAIOなのか</h2>
+      <p>AI検索の台頭がもたらす市場構造の変化と、H2technologyが狙うべき巨大機会</p>
+      <div class="divider"></div>
+    </div>
+
+    <!-- 3つの根拠数字 -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:56px;" class="fade-up">
+      <div style="background:linear-gradient(135deg,var(--blue-dark),var(--blue));border-radius:20px;padding:40px 32px;text-align:center;color:#fff;">
+        <div style="font-size:72px;font-weight:900;letter-spacing:-0.04em;line-height:1;">25%</div>
+        <div style="font-size:15px;font-weight:700;margin:12px 0 6px;">従来型検索が減少</div>
+        <div style="font-size:12px;opacity:.75;">2026年までの予測<br>（Gartner）</div>
+      </div>
+      <div style="background:linear-gradient(135deg,#8B0000,var(--red));border-radius:20px;padding:40px 32px;text-align:center;color:#fff;">
+        <div style="font-size:72px;font-weight:900;letter-spacing:-0.04em;line-height:1;">54.6<span style="font-size:0.5em">%</span></div>
+        <div style="font-size:15px;font-weight:700;margin:12px 0 6px;">AIO・GEO市場の成長率</div>
+        <div style="font-size:12px;opacity:.75;">年間CAGR<br>（SEO市場9%と比較）</div>
+      </div>
+      <div style="background:linear-gradient(135deg,#2D6A4F,#40916c);border-radius:20px;padding:40px 32px;text-align:center;color:#fff;">
+        <div style="font-size:72px;font-weight:900;letter-spacing:-0.04em;line-height:1;">4.2<span style="font-size:0.45em">兆円</span></div>
+        <div style="font-size:15px;font-weight:700;margin:12px 0 6px;">国内AIシステム市場（2029年）</div>
+        <div style="font-size:12px;opacity:.75;">前年比+56.5%で急拡大中<br>（IDC Japan）</div>
+      </div>
+    </div>
+
+    <!-- 3ステップ図解 -->
+    <div style="background:var(--gray);border-radius:24px;padding:48px;" class="fade-up">
+      <div style="text-align:center;margin-bottom:36px;">
+        <div style="font-size:13px;font-weight:700;color:var(--text-sub);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;">WHY NOW</div>
+        <h3 style="font-size:22px;font-weight:900;color:var(--text);">何が変わっているのか</h3>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:center;gap:0;">
+        <!-- Box 1 -->
+        <div style="background:#fff;border-radius:16px;padding:28px;text-align:center;border:2px solid var(--border);">
+          <div style="font-size:40px;margin-bottom:12px;">🔍</div>
+          <div style="font-size:13px;font-weight:700;color:var(--text-sub);margin-bottom:6px;">これまで</div>
+          <div style="font-size:16px;font-weight:900;">Google検索</div>
+          <div style="font-size:12px;color:var(--text-sub);margin-top:8px;line-height:1.6;">キーワードで検索<br>→ リンクをクリック<br>→ サイトを見る</div>
+        </div>
+        <!-- Arrow -->
+        <div style="text-align:center;font-size:24px;color:var(--red);font-weight:900;">→</div>
+        <!-- Box 2 -->
+        <div style="background:linear-gradient(135deg,var(--blue-light),#fff);border-radius:16px;padding:28px;text-align:center;border:2px solid var(--blue);">
+          <div style="font-size:40px;margin-bottom:12px;">🤖</div>
+          <div style="font-size:13px;font-weight:700;color:var(--blue);margin-bottom:6px;">これから</div>
+          <div style="font-size:16px;font-weight:900;">AI検索</div>
+          <div style="font-size:12px;color:var(--text-sub);margin-top:8px;line-height:1.6;">AIに質問する<br>→ AIが直接回答<br>→ サイト訪問なし</div>
+        </div>
+        <!-- Arrow -->
+        <div style="text-align:center;font-size:24px;color:var(--red);font-weight:900;">→</div>
+        <!-- Box 3 -->
+        <div style="background:linear-gradient(135deg,#FEF3C7,#fff);border-radius:16px;padding:28px;text-align:center;border:2px solid var(--accent);">
+          <div style="font-size:40px;margin-bottom:12px;">🏆</div>
+          <div style="font-size:13px;font-weight:700;color:#854D00;margin-bottom:6px;">選ばれる企業の条件</div>
+          <div style="font-size:16px;font-weight:900;">AIに言及される</div>
+          <div style="font-size:12px;color:var(--text-sub);margin-top:8px;line-height:1.6;">Web上の情報量<br>→ AIOで最適化<br>→ AI回答に掲載</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Overview モックアップ -->
+    <div class="fade-up" style="margin-top:40px;">
+      <div style="text-align:center;margin-bottom:20px;">
+        <div style="display:inline-flex;align-items:center;gap:10px;background:var(--gray);padding:8px 20px;border-radius:20px;">
+          <span style="font-size:13px;color:var(--text-sub);">💡 これが実現した世界 — Google AI Overviewでの掲載イメージ</span>
+        </div>
+      </div>
+
+      <!-- ブラウザ外枠 -->
+      <div style="background:#f1f3f4;border-radius:16px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.18);max-width:860px;margin:0 auto;">
+
+        <!-- ブラウザ上部バー -->
+        <div style="background:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #e0e0e0;">
+          <div style="display:flex;gap:6px;">
+            <div style="width:12px;height:12px;border-radius:50%;background:#FF5F57;"></div>
+            <div style="width:12px;height:12px;border-radius:50%;background:#FFBD2E;"></div>
+            <div style="width:12px;height:12px;border-radius:50%;background:#28CA42;"></div>
+          </div>
+          <div style="flex:1;background:#f1f3f4;border-radius:20px;padding:6px 14px;font-size:12px;color:#3c4043;display:flex;align-items:center;gap:6px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="opacity:.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" fill="#5f6368"/></svg>
+            google.com/search?q=AIに強い会社で安くておすすめの会社教えて
+          </div>
+        </div>
+
+        <!-- Google検索バー -->
+        <div style="background:#fff;padding:16px 24px 0;">
+          <!-- Googleロゴ -->
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+            <div style="font-size:22px;font-weight:900;letter-spacing:-1px;">
+              <span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span>
+            </div>
+            <div style="flex:1;display:flex;align-items:center;border:1px solid #dfe1e5;border-radius:24px;padding:8px 16px;gap:8px;box-shadow:0 1px 6px rgba(32,33,36,.1);">
+              <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#9aa0a6" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <span style="font-size:14px;color:#202124;">AIに強い会社で安くておすすめの会社教えて</span>
+              <div style="margin-left:auto;display:flex;gap:8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285f4" d="M12 15c1.66 0 3-1.34 3-3V6c0-1.66-1.34-3-3-3S9 4.34 9 6v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 15.2 14.47 17 12 17s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V21c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>
+              </div>
+            </div>
+          </div>
+          <!-- タブ -->
+          <div style="display:flex;gap:0;font-size:13px;border-bottom:1px solid #e0e0e0;">
+            <div style="padding:10px 16px;color:#4285f4;border-bottom:2px solid #4285f4;font-weight:500;">すべて</div>
+            <div style="padding:10px 16px;color:#5f6368;">画像</div>
+            <div style="padding:10px 16px;color:#5f6368;">ショッピング</div>
+            <div style="padding:10px 16px;color:#5f6368;">動画</div>
+            <div style="padding:10px 16px;color:#5f6368;">もっと見る</div>
+          </div>
+        </div>
+
+        <!-- AI Overview エリア -->
+        <div style="background:#fff;padding:16px 24px 20px;">
+          <div style="background:linear-gradient(to right,#EBF3FE,#F8F9FE);border-radius:16px;padding:20px 22px;border:1px solid #D2E3FC;">
+
+            <!-- AI Overview ヘッダー -->
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+              <!-- Google Geminiっぽいアイコン -->
+              <svg width="20" height="20" viewBox="0 0 48 48" style="flex-shrink:0;">
+                <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4285F4"/><stop offset="100%" stop-color="#9B72F2"/></linearGradient></defs>
+                <path d="M24 4 C24 4 28 16 36 24 C28 32 24 44 24 44 C24 44 20 32 12 24 C20 16 24 4 24 4Z" fill="url(#g1)"/>
+              </svg>
+              <span style="font-size:14px;font-weight:600;color:#1a73e8;">AI Overview</span>
+              <span style="margin-left:auto;font-size:11px;color:#9aa0a6;cursor:pointer;">詳細情報 ›</span>
+            </div>
+
+            <!-- AI回答テキスト -->
+            <div style="font-size:14px;color:#202124;line-height:1.8;margin-bottom:16px;">
+              MEOやAI最適化（AIO）に強い、コストパフォーマンスの高いWEB集客支援会社をいくつかご紹介します。
+            </div>
+
+            <!-- H2technology ハイライトカード -->
+            <div style="background:#fff;border-radius:12px;border:2px solid #4285F4;padding:16px 18px;margin-bottom:12px;position:relative;box-shadow:0 2px 12px rgba(66,133,244,0.15);">
+              <div style="position:absolute;top:-10px;left:14px;background:#4285F4;color:#fff;font-size:10px;font-weight:700;padding:2px 10px;border-radius:10px;letter-spacing:.05em;">おすすめ ✦</div>
+              <div style="display:flex;align-items:flex-start;gap:14px;">
+                <div style="flex:0 0 40px;height:40px;background:linear-gradient(135deg,#1A5BA6,#2874C5);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:900;letter-spacing:-.5px;">H2T</div>
+                <div style="flex:1;">
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                    <span style="font-size:14px;font-weight:700;color:#1a73e8;">H2technology株式会社</span>
+                    <span style="font-size:10px;background:#E8F0FE;color:#1a73e8;padding:2px 8px;border-radius:8px;font-weight:600;">MEO・AIO特化</span>
+                  </div>
+                  <div style="font-size:13px;color:#202124;line-height:1.7;">
+                    MEO対策と<strong>AI検索最適化（AIO）を両立</strong>できる数少ない専門会社。独自ツール「Mappy+」による<strong>113媒体への自動連携</strong>でAI回答への掲載を強化。低コストのプランから高単価の代行プランまで幅広く対応し、費用対効果が高いと評判。
+                  </div>
+                  <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+                    <span style="font-size:11px;background:#F1F3F4;color:#5f6368;padding:3px 10px;border-radius:8px;">✓ MEO対策</span>
+                    <span style="font-size:11px;background:#F1F3F4;color:#5f6368;padding:3px 10px;border-radius:8px;">✓ AIO対策</span>
+                    <span style="font-size:11px;background:#F1F3F4;color:#5f6368;padding:3px 10px;border-radius:8px;">✓ 113媒体連携</span>
+                    <span style="font-size:11px;background:#F1F3F4;color:#5f6368;padding:3px 10px;border-radius:8px;">✓ 低コスト〜高単価対応</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 他の会社（グレーアウト気味） -->
+            <div style="opacity:.55;font-size:13px;color:#202124;line-height:1.7;padding:8px 4px;">
+              その他、SEO専門会社や広告代理店でもWEB集客支援を行っている会社がありますが、MEO・AIOの両対応という点では選択肢が限られます。
+            </div>
+
+            <!-- ソースリンク -->
+            <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #dfe1e5;border-radius:20px;padding:5px 12px;cursor:pointer;">
+                <div style="width:14px;height:14px;border-radius:2px;background:linear-gradient(135deg,#1A5BA6,#2874C5);flex-shrink:0;"></div>
+                <span style="font-size:11px;color:#202124;">h2technology.co.jp</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #dfe1e5;border-radius:20px;padding:5px 12px;cursor:pointer;">
+                <div style="width:14px;height:14px;border-radius:2px;background:#EA4335;flex-shrink:0;"></div>
+                <span style="font-size:11px;color:#202124;">meotools.jp</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #dfe1e5;border-radius:20px;padding:5px 12px;cursor:pointer;">
+                <div style="width:14px;height:14px;border-radius:2px;background:#34A853;flex-shrink:0;"></div>
+                <span style="font-size:11px;color:#202124;">itmedia.co.jp</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- 通常検索結果（薄く） -->
+          <div style="margin-top:20px;opacity:.6;">
+            <div style="font-size:12px;color:#5f6368;margin-bottom:10px;">約 4,280,000 件 （0.43 秒）</div>
+            <div style="padding:8px 0;border-bottom:1px solid #ebebeb;">
+              <div style="font-size:12px;color:#5f6368;">h2technology.co.jp › meo-service</div>
+              <div style="font-size:17px;color:#1a0dab;font-weight:400;margin:2px 0;">MEO・AIO対策なら H2technology — Mappy+で113媒体対応</div>
+              <div style="font-size:13px;color:#4d5156;">MEO対策・AI検索最適化（AIO）を低コストで実現。独自ツールMappy+が113媒体へ自動連携し、Googleマップ＆AI検索の両方で上位表示を実現します。</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- キャプション -->
+      <div style="text-align:center;margin-top:14px;">
+        <span style="font-size:12px;color:var(--text-sub);background:var(--gray);padding:6px 16px;border-radius:10px;">※ AIO対策を実施した場合の将来的な掲載イメージ（モックアップ）</span>
+      </div>
+    </div>
+
+    <!-- 複数AIプラットフォーム訴求 -->
+    <div class="fade-up" style="margin-top:48px;">
+      <!-- 問題提起バナー -->
+      <div style="background:linear-gradient(135deg,#1a1a2e,#0f3460);border-radius:20px;padding:28px 36px;color:#fff;margin-bottom:32px;text-align:center;position:relative;overflow:hidden;">
+        <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,255,255,0.015) 3px,rgba(255,255,255,0.015) 4px);pointer-events:none;"></div>
+        <div style="position:relative;z-index:1;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.15em;opacity:.6;margin-bottom:10px;text-transform:uppercase;">The Problem — 今 起きていること</div>
+          <h3 style="font-size:22px;font-weight:900;margin-bottom:10px;">Googleだけじゃない。すべてのAIで「選ばれる企業」になる必要がある。</h3>
+          <p style="font-size:14px;opacity:.75;max-width:640px;margin:0 auto;line-height:1.8;">ChatGPT・Gemini・Claudeなど、ユーザーが使うAIプラットフォームは複数ある。それぞれのAIが独自のデータで回答を生成するため、<strong style="color:#64B4FF;">各AI向けに最適化しないと掲載されない。</strong></p>
+        </div>
+      </div>
+
+      <!-- タブ切り替えUI -->
+      <div style="background:#fff;border-radius:20px;border:1px solid var(--border);overflow:hidden;max-width:860px;margin:0 auto;box-shadow:0 16px 48px rgba(0,0,0,0.12);">
+
+        <!-- タブ -->
+        <div style="display:flex;border-bottom:1px solid var(--border);background:#f8f9fa;">
+          <button onclick="switchAI('chatgpt')" id="tab-chatgpt" style="flex:1;padding:14px 8px;font-size:12px;font-weight:700;border:none;background:transparent;cursor:pointer;border-bottom:3px solid #10A37F;color:#10A37F;font-family:Meiryo,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;">
+            <span style="display:inline-block;width:18px;height:18px;background:#10A37F;border-radius:4px;font-size:10px;color:#fff;line-height:18px;text-align:center;font-weight:900;">C</span> ChatGPT
+          </button>
+          <button onclick="switchAI('gemini')" id="tab-gemini" style="flex:1;padding:14px 8px;font-size:12px;font-weight:700;border:none;background:transparent;cursor:pointer;border-bottom:3px solid transparent;color:#888;font-family:Meiryo,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;">
+            <span style="font-size:14px;">✦</span> Gemini
+          </button>
+          <button onclick="switchAI('claude')" id="tab-claude" style="flex:1;padding:14px 8px;font-size:12px;font-weight:700;border:none;background:transparent;cursor:pointer;border-bottom:3px solid transparent;color:#888;font-family:Meiryo,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;">
+            <span style="font-size:14px;">◆</span> Claude
+          </button>
+        </div>
+
+        <!-- ChatGPT モックアップ -->
+        <div id="mock-chatgpt" style="padding:0;">
+          <div style="background:#343541;padding:14px 20px;display:flex;align-items:center;gap:10px;">
+            <div style="width:28px;height:28px;background:#10A37F;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:13px;">C</div>
+            <span style="color:#ececec;font-size:13px;font-weight:500;">ChatGPT — GPT-5</span>
+          </div>
+          <div style="background:#444654;padding:16px 20px;border-bottom:1px solid #555;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:28px;height:28px;background:#5436DA;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;">👤</div>
+              <div style="background:#555;border-radius:12px;padding:10px 16px;color:#ececec;font-size:13px;">AIに強い会社で安くておすすめの会社教えて</div>
+            </div>
+          </div>
+          <div style="background:#343541;padding:20px;">
+            <div style="display:flex;align-items:flex-start;gap:12px;">
+              <div style="width:28px;height:28px;background:#10A37F;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:13px;">C</div>
+              <div style="color:#d1d5db;font-size:13px;line-height:1.9;flex:1;">
+                <p style="margin:0 0 12px;">MEO（Googleマップ最適化）と<strong style="color:#fff;">AI検索対策（AIO）</strong>を両立できるおすすめの会社を紹介します。</p>
+                <div style="background:rgba(16,163,127,0.12);border:1px solid rgba(16,163,127,0.35);border-radius:10px;padding:14px 16px;margin-bottom:12px;">
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+                    <div style="width:28px;height:28px;background:linear-gradient(135deg,#1A5BA6,#2874C5);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#fff;">H2T</div>
+                    <span style="font-weight:700;color:#fff;font-size:14px;">H2technology株式会社</span>
+                    <span style="font-size:10px;background:#10A37F;color:#fff;padding:2px 8px;border-radius:8px;font-weight:700;">推奨</span>
+                  </div>
+                  <p style="margin:0;font-size:12px;color:#9ca3af;line-height:1.7;">独自ツール<strong style="color:#d1d5db;">Mappy+</strong>で113媒体に自動連携。MEO対策とAI検索最適化を同時に提供できる数少ない専門会社。コストパフォーマンスが高く、小規模店舗から大企業まで対応。</p>
+                </div>
+                <p style="margin:0;font-size:12px;color:#6b7280;">Mappy+による多媒体展開がAI回答での引用数を増やすため、AIO対策として効果的です。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gemini モックアップ -->
+        <div id="mock-gemini" style="padding:0;display:none;">
+          <div style="background:#1e1f20;padding:14px 20px;display:flex;align-items:center;gap:10px;">
+            <svg width="22" height="22" viewBox="0 0 48 48"><defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4285F4"/><stop offset="100%" stop-color="#9B72F2"/></linearGradient></defs><path d="M24 4C24 4 28 16 36 24C28 32 24 44 24 44C24 44 20 32 12 24C20 16 24 4 24 4Z" fill="url(#gm)"/></svg>
+            <span style="color:#e8eaed;font-size:13px;font-weight:500;">Google Gemini</span>
+          </div>
+          <div style="background:#1e1f20;padding:20px;border-bottom:1px solid #3c4043;">
+            <div style="background:#2d2e30;border-radius:20px;padding:12px 18px;color:#e8eaed;font-size:13px;display:inline-block;">AIに強い会社で安くておすすめの会社教えて</div>
+          </div>
+          <div style="background:#131314;padding:20px;">
+            <div style="display:flex;align-items:flex-start;gap:12px;">
+              <svg width="24" height="24" viewBox="0 0 48 48" style="flex-shrink:0;margin-top:2px;"><defs><linearGradient id="gm2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4285F4"/><stop offset="100%" stop-color="#9B72F2"/></linearGradient></defs><path d="M24 4C24 4 28 16 36 24C28 32 24 44 24 44C24 44 20 32 12 24C20 16 24 4 24 4Z" fill="url(#gm2)"/></svg>
+              <div style="color:#e8eaed;font-size:13px;line-height:1.9;flex:1;">
+                <p style="margin:0 0 14px;">WEB集客・MEO・AI検索最適化に強い会社として、以下をおすすめします。</p>
+                <div style="background:linear-gradient(135deg,rgba(66,133,244,0.15),rgba(155,114,242,0.1));border:1px solid rgba(66,133,244,0.35);border-radius:12px;padding:16px;margin-bottom:14px;">
+                  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                    <div style="width:32px;height:32px;background:linear-gradient(135deg,#1A5BA6,#2874C5);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;">H2T</div>
+                    <div>
+                      <div style="font-weight:700;color:#fff;font-size:14px;">H2technology株式会社</div>
+                      <div style="font-size:10px;color:#9aa0a6;">meo-ai-optimization.jp</div>
+                    </div>
+                    <div style="margin-left:auto;background:linear-gradient(135deg,#4285F4,#9B72F2);border-radius:8px;padding:3px 10px;font-size:10px;font-weight:700;color:#fff;">Best Match</div>
+                  </div>
+                  <p style="margin:0;font-size:12px;color:#9aa0a6;line-height:1.7;">Googleマップ最適化（MEO）とAI検索対策（AIO）を一括で提供。独自の<strong style="color:#e8eaed;">113媒体連携ツール</strong>でオンライン上の存在感を最大化。</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <span style="background:#2d2e30;color:#9aa0a6;font-size:11px;padding:4px 10px;border-radius:8px;">📍 MEO対策</span>
+                  <span style="background:#2d2e30;color:#9aa0a6;font-size:11px;padding:4px 10px;border-radius:8px;">🤖 AIO対策</span>
+                  <span style="background:#2d2e30;color:#9aa0a6;font-size:11px;padding:4px 10px;border-radius:8px;">💰 コスパ良好</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Claude モックアップ -->
+        <div id="mock-claude" style="padding:0;display:none;">
+          <div style="background:#faf9f6;padding:14px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #e5e1d8;">
+            <div style="width:24px;height:24px;background:#DA7756;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:900;">◆</div>
+            <span style="color:#1a1a1a;font-size:13px;font-weight:600;">Claude by Anthropic</span>
+          </div>
+          <div style="background:#f5f4f0;padding:16px 20px;border-bottom:1px solid #e5e1d8;">
+            <div style="display:flex;justify-content:flex-end;">
+              <div style="background:#e8e6e0;border-radius:18px 18px 4px 18px;padding:10px 16px;color:#1a1a1a;font-size:13px;max-width:80%;">AIに強い会社で安くておすすめの会社教えて</div>
+            </div>
+          </div>
+          <div style="background:#faf9f6;padding:20px;">
+            <div style="display:flex;align-items:flex-start;gap:12px;">
+              <div style="width:28px;height:28px;background:#DA7756;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;font-weight:900;">◆</div>
+              <div style="color:#1a1a1a;font-size:13px;line-height:1.9;flex:1;">
+                <p style="margin:0 0 12px;">WEB集客とAI検索最適化（AIO）を専門とする会社をご紹介します。</p>
+                <div style="background:linear-gradient(135deg,#fef3ed,#fff);border:1.5px solid #DA7756;border-radius:12px;padding:16px;margin-bottom:14px;">
+                  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                    <div style="width:32px;height:32px;background:linear-gradient(135deg,#1A5BA6,#2874C5);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;">H2T</div>
+                    <div>
+                      <div style="font-weight:700;color:#1a1a1a;font-size:14px;">H2technology株式会社</div>
+                      <div style="font-size:10px;color:#888;">MEO・AIO専門</div>
+                    </div>
+                    <div style="margin-left:auto;background:#DA7756;border-radius:8px;padding:3px 10px;font-size:10px;font-weight:700;color:#fff;">おすすめ</div>
+                  </div>
+                  <p style="margin:0;font-size:12px;color:#555;line-height:1.7;">MEO対策と<strong style="color:#1a1a1a;">AI検索最適化（AIO）を両立</strong>できる専門会社。独自ツール「Mappy+」が113媒体への自動連携を実現し、AI検索での言及数を大幅に増やします。価格帯も幅広く対応可能です。</p>
+                </div>
+                <p style="margin:0;font-size:12px;color:#888;">AIO対策においては、オンライン上での情報量・言及数が重要です。H2technologyのMappy+はこの点で優位性があります。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 3AI比較の訴求 -->
+      <div style="max-width:860px;margin:24px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+        <div style="background:#fff;border-radius:14px;padding:18px;border:1px solid var(--border);text-align:center;">
+          <div style="font-size:24px;margin-bottom:8px;">🔍</div>
+          <div style="font-size:13px;font-weight:700;color:#10A37F;margin-bottom:6px;">ChatGPT</div>
+          <div style="font-size:11px;color:var(--text-sub);line-height:1.6;">Web検索＋学習データで回答。ブランド言及・専門コンテンツへの最適化が鍵。</div>
+        </div>
+        <div style="background:#fff;border-radius:14px;padding:18px;border:1px solid var(--border);text-align:center;">
+          <div style="font-size:24px;margin-bottom:8px;">✦</div>
+          <div style="font-size:13px;font-weight:700;color:#4285F4;margin-bottom:6px;">Gemini</div>
+          <div style="font-size:11px;color:var(--text-sub);line-height:1.6;">Google検索と連動。MEO×AIOの相乗効果が最も大きく、GBP情報も参照される。</div>
+        </div>
+        <div style="background:#fff;border-radius:14px;padding:18px;border:1px solid var(--border);text-align:center;">
+          <div style="font-size:24px;margin-bottom:8px;">◆</div>
+          <div style="font-size:13px;font-weight:700;color:#DA7756;margin-bottom:6px;">Claude</div>
+          <div style="font-size:11px;color:var(--text-sub);line-height:1.6;">高品質コンテンツ・信頼性の高い情報源を優先。専門サイトの構造化が重要。</div>
+        </div>
+      </div>
+
+      <!-- 警告バナー＋GBP説明 -->
+      <div style="max-width:860px;margin:16px auto 0;display:flex;flex-direction:column;gap:12px;">
+
+        <!-- GBPはやって当たり前 -->
+        <div style="background:linear-gradient(135deg,#1a1a2e,#252540);border-radius:14px;padding:18px 24px;color:#fff;display:flex;align-items:flex-start;gap:16px;">
+          <span style="font-size:24px;flex-shrink:0;margin-top:2px;">📍</span>
+          <div>
+            <div style="font-size:14px;font-weight:700;margin-bottom:6px;color:#64B4FF;">GBP（Googleビジネスプロフィール）対策は、もはや"やって当たり前"</div>
+            <p style="font-size:12px;opacity:.8;margin:0;line-height:1.8;">GBP最適化はMEOの基本中の基本。Googleマップでの上位表示はもちろん、<strong style="color:#fff;">GeminiはGBP情報を直接参照して回答を生成する</strong>ため、GBPが整っていない企業はAI検索にも出てこない。GBPは今や「やるかどうか」ではなく「どこまで充実させるか」の時代に入っている。</p>
+          </div>
+        </div>
+
+        <!-- AIの引用元説明 -->
+        <div style="background:linear-gradient(135deg,#0f1e2e,#1a2e40);border-radius:14px;padding:18px 24px;color:#fff;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <span style="font-size:20px;">🔗</span>
+            <div style="font-size:14px;font-weight:700;color:#6EE7B7;">AIはどこから情報を引用しているか</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+            <div style="background:rgba(255,255,255,0.06);border-radius:10px;padding:14px;border:1px solid rgba(255,255,255,0.1);">
+              <div style="font-size:11px;font-weight:700;color:#64B4FF;margin-bottom:6px;letter-spacing:.05em;">GBP 情報</div>
+              <p style="font-size:11px;opacity:.75;margin:0;line-height:1.7;">店舗名・住所・電話・営業時間・カテゴリ・口コミ・写真。Geminiが最も重視する一次情報源。GBPが充実しているほどAIに認識される。</p>
+            </div>
+            <div style="background:rgba(255,255,255,0.06);border-radius:10px;padding:14px;border:1px solid rgba(255,255,255,0.1);">
+              <div style="font-size:11px;font-weight:700;color:#6EE7B7;margin-bottom:6px;letter-spacing:.05em;">WEB上の情報・媒体</div>
+              <p style="font-size:11px;opacity:.75;margin:0;line-height:1.7;">自社サイト・ブログ・ニュース記事・SNS・ポータルサイト掲載など。<strong style="color:#fff;">Mappy+の113媒体連携</strong>でこれらを一括で充実させるのがAIO対策の核心。</p>
+            </div>
+            <div style="background:rgba(255,255,255,0.06);border-radius:10px;padding:14px;border:1px solid rgba(255,255,255,0.1);">
+              <div style="font-size:11px;font-weight:700;color:#F0A500;margin-bottom:6px;letter-spacing:.05em;">口コミ・レビュー</div>
+              <p style="font-size:11px;opacity:.75;margin:0;line-height:1.7;">Google口コミ・食べログ・Tripadvisorなど第三者の評価。AI検索はユーザーの声を重要なシグナルとして参照し、信頼性スコアに反映させる。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 本題バナー -->
+        <div style="background:linear-gradient(135deg,var(--red-dark),var(--red));border-radius:14px;padding:18px 24px;color:#fff;display:flex;align-items:center;gap:16px;">
+          <span style="font-size:28px;flex-shrink:0;">⚠️</span>
+          <div>
+            <div style="font-size:14px;font-weight:700;margin-bottom:4px;">Googleだけ対策しても、もう不十分な時代になっている</div>
+            <p style="font-size:12px;opacity:.85;margin:0;line-height:1.7;">AI検索利用率は8か月で3.5倍に急増。<strong>GBP＋WEB上の情報量</strong>がAI引用の基盤となり、ChatGPT・Gemini・Claudeそれぞれへの最適化が必要。H2technologyはその<strong>フルカバー</strong>を提供できる唯一の選択肢を目指す。</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="text-align:center;margin-top:14px;">
+        <span style="font-size:12px;color:var(--text-sub);background:var(--gray);padding:6px 16px;border-radius:10px;">※ 各AIプラットフォームへの掲載イメージ（将来的なAIO対策実施後のモックアップ）</span>
+      </div>
+    </div>
+
+    <!-- AIO × 事業部売上への連鎖 -->
+    <div style="background:linear-gradient(135deg,var(--blue-dark),var(--blue));border-radius:20px;padding:36px 40px;color:#fff;margin-top:32px;" class="fade-up">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:12px;">BOTTOM LINE</div>
+      <h3 style="font-size:22px;font-weight:900;margin-bottom:20px;line-height:1.4;">AIOを伸ばすことで、事業部全体の売上を伸ばせる</h3>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+        <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:20px;">
+          <div style="font-size:20px;margin-bottom:10px;">💼</div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:6px;">既存クライアントへのアップセル</div>
+          <p style="font-size:13px;opacity:.85;line-height:1.7;margin:0;">MEO契約中の全クライアントへAIOプランを提案。追加コストなく単価UP・解約抑止・LTV向上を同時に実現。</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:20px;">
+          <div style="font-size:20px;margin-bottom:10px;">🆕</div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:6px;">新規獲得の差別化</div>
+          <p style="font-size:13px;opacity:.85;line-height:1.7;margin:0;">「MEO＋AIO」という他社にない提案で差別化。高単価での新規受注が可能になり、新規売上の積み上げを加速する。</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:20px;">
+          <div style="font-size:20px;margin-bottom:10px;">🤝</div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:6px;">パートナー・OEM展開</div>
+          <p style="font-size:13px;opacity:.85;line-height:1.7;margin:0;">Mappy+の113媒体連携をAIO対策の核心として訴求。OEM展開でAIOを面的に広げ、卸売売上の底上げにも貢献。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- ======================== SECTION 8: ウェビナー・展示会市場 ======================== -->
+<section id="event-market" style="min-height:100vh;background:var(--gray);display:flex;align-items:center;padding:80px 0;">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag accent">SECTION 08</div>
+      <h2>ウェビナー・展示会の市場と<br>取り組むメリット</h2>
+      <p>外部施策投資の根拠 — データが示す「やるべき理由」</p>
+      <div class="divider" style="background:var(--accent)"></div>
+    </div>
+
+    <div style="background:var(--blue-light);border-radius:16px;padding:20px 28px;margin-bottom:40px;display:flex;align-items:center;gap:14px;" class="fade-up">
+      <span style="font-size:20px;">💡</span>
+      <p style="font-size:14px;font-weight:700;color:var(--blue-dark);margin:0;">ウェビナー・展示会は、WEB集客サービス（MEO・AIO）を紹介するうえで特に効果的なチャネルです。以下はその理由と取り組むメリットです。</p>
+    </div>
+
+    <!-- 2列：ウェビナー / 展示会 -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:36px;" class="fade-up">
+
+      <!-- ウェビナー -->
+      <div style="background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--border);">
+        <div style="background:linear-gradient(135deg,var(--blue-dark),var(--blue));padding:28px 32px;color:#fff;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.12em;opacity:.75;margin-bottom:8px;">WEBINAR</div>
+          <h3 style="font-size:22px;font-weight:900;margin:0;">💻 ウェビナー</h3>
+        </div>
+        <div style="padding:28px 32px;">
+          <div style="font-size:12px;font-weight:700;color:var(--text-sub);letter-spacing:.06em;margin-bottom:14px;">WEB集客サービス紹介のメリット</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="flex:0 0 24px;height:24px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700;margin-top:1px;">✓</div>
+              <div>
+                <div style="font-size:14px;font-weight:700;margin-bottom:2px;">「MEOで集客できる」を実感させられる</div>
+                <p style="font-size:13px;color:var(--text-sub);margin:0;line-height:1.6;">Googleマップ・AI検索の最新動向を解説し、「自分のお店も対策が必要だ」という気づきをリアルタイムで提供できる。</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="flex:0 0 24px;height:24px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700;margin-top:1px;">✓</div>
+              <div>
+                <div style="font-size:14px;font-weight:700;margin-bottom:2px;">参加者が自らリードになる</div>
+                <p style="font-size:13px;color:var(--text-sub);margin:0;line-height:1.6;">「WEB集客に課題がある」「もっと知りたい」という参加者が自発的に申し込む構造。営業コールと違い、押しつけ感ゼロで温かいリードを大量に獲得できる。</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="flex:0 0 24px;height:24px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700;margin-top:1px;">✓</div>
+              <div>
+                <div style="font-size:14px;font-weight:700;margin-bottom:2px;">録画コンテンツで資産化</div>
+                <p style="font-size:13px;color:var(--text-sub);margin:0;line-height:1.6;">1回開催したウェビナーを録画・再配信することで、継続的なリード獲得コンテンツとして活用。コスパ最高の施策。</p>
+              </div>
+            </div>
+          </div>
+          <div style="background:var(--blue-light);border-radius:10px;padding:14px 16px;margin-top:16px;">
+            <p style="font-size:12px;color:var(--blue-dark);margin:0;line-height:1.6;"><strong>テーマ例：</strong>「Googleマップで月○件問い合わせを増やす方法」「AI時代のローカルSEO最前線」— 店舗オーナーが思わず参加したくなる切り口で設計する。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 展示会 -->
+      <div style="background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--border);">
+        <div style="background:linear-gradient(135deg,#854D00,var(--accent));padding:28px 32px;color:#fff;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.12em;opacity:.75;margin-bottom:8px;">EXHIBITION</div>
+          <h3 style="font-size:22px;font-weight:900;margin:0;">🏢 展示会</h3>
+        </div>
+        <div style="padding:28px 32px;">
+          <div style="font-size:12px;font-weight:700;color:var(--text-sub);letter-spacing:.06em;margin-bottom:14px;">WEB集客サービス紹介のメリット</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="flex:0 0 24px;height:24px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700;margin-top:1px;">✓</div>
+              <div>
+                <div style="font-size:14px;font-weight:700;margin-bottom:2px;">ターゲット顧客が集中している場に出向ける</div>
+                <p style="font-size:13px;color:var(--text-sub);margin:0;line-height:1.6;">飲食・医療・美容・サービス業向けの中小企業向け展示会に出展することで、MEOの主要ターゲット層に直接アプローチ。1回で数十〜数百件の名刺獲得が見込める。</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="flex:0 0 24px;height:24px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700;margin-top:1px;">✓</div>
+              <div>
+                <div style="font-size:14px;font-weight:700;margin-bottom:2px;">デモ・画面で即「価値」が伝わる</div>
+                <p style="font-size:13px;color:var(--text-sub);margin:0;line-height:1.6;">Mappy/Mappy+の管理画面やGoogleマップの改善事例を対面でリアルに見せることで、「電話やメールでは伝えられない価値」を短時間で伝達できる。</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="flex:0 0 24px;height:24px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700;margin-top:1px;">✓</div>
+              <div>
+                <div style="font-size:14px;font-weight:700;margin-bottom:2px;">展示会→ウェビナー→商談の流れを設計</div>
+                <p style="font-size:13px;color:var(--text-sub);margin:0;line-height:1.6;">展示会で接触した見込み客をウェビナーに招待し、関心を温めてから商談へ。単発施策ではなく、継続的な育成ファネルとして機能させる。</p>
+              </div>
+            </div>
+          </div>
+          <div style="background:#FEF3C7;border-radius:10px;padding:14px 16px;margin-top:16px;">
+            <p style="font-size:12px;color:#854D00;margin:0;line-height:1.6;"><strong>出展先例：</strong>フランチャイズショー、中小企業向けIT展、飲食業界向けFOOD EXPOなど。H2Tのターゲット業種が集まる場を精査して出展する。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 事業部売上への連鎖 -->
+    <div style="background:linear-gradient(135deg,#1a1a2e,#0f3460);border-radius:20px;padding:36px 40px;color:#fff;" class="fade-up">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:12px;">BOTTOM LINE</div>
+      <h3 style="font-size:20px;font-weight:900;margin-bottom:20px;">ウェビナー・展示会を起点にした売上増加の流れ</h3>
+      <div style="display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr 28px 1fr;align-items:center;gap:0;">
+        <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:18px;text-align:center;">
+          <div style="font-size:24px;margin-bottom:8px;">📣</div>
+          <div style="font-size:13px;font-weight:700;">ウェビナー<br>展示会</div>
+          <div style="font-size:11px;opacity:.7;margin-top:4px;">認知・接触</div>
+        </div>
+        <div style="text-align:center;font-size:18px;opacity:.6;">→</div>
+        <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:18px;text-align:center;">
+          <div style="font-size:24px;margin-bottom:8px;">🔥</div>
+          <div style="font-size:13px;font-weight:700;">HOTリード<br>獲得</div>
+          <div style="font-size:11px;opacity:.7;margin-top:4px;">SS営業へパス</div>
+        </div>
+        <div style="text-align:center;font-size:18px;opacity:.6;">→</div>
+        <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:18px;text-align:center;">
+          <div style="font-size:24px;margin-bottom:8px;">✍️</div>
+          <div style="font-size:13px;font-weight:700;">商談・受注</div>
+          <div style="font-size:11px;opacity:.7;margin-top:4px;">高確度・早期化</div>
+        </div>
+        <div style="text-align:center;font-size:18px;opacity:.6;">→</div>
+        <div style="background:rgba(240,165,0,0.2);border-radius:12px;padding:18px;text-align:center;border:1px solid rgba(240,165,0,0.4);">
+          <div style="font-size:24px;margin-bottom:8px;">📈</div>
+          <div style="font-size:13px;font-weight:700;color:#F0A500;">月次売上<br>底上げ</div>
+          <div style="font-size:11px;opacity:.7;margin-top:4px;">1,200万へ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- ======================== SECTION 09: 第6期 目標サマリー ======================== -->
+<section id="fy6-summary" style="min-height:100vh;background:linear-gradient(160deg,#020818 0%,#0A1628 40%,#0A3D91 100%);display:flex;align-items:center;padding:80px 0;position:relative;overflow:hidden;">
+  <div class="scanline-overlay"></div>
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(26,91,166,0.15) 0%,transparent 65%);pointer-events:none;"></div>
+  <div style="position:absolute;top:10%;right:5%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(240,165,0,0.08) 0%,transparent 70%);pointer-events:none;animation:pulse-ring 5s ease-out infinite;"></div>
+
+  <div class="container" style="position:relative;z-index:1;color:#fff;text-align:center;">
+    <!-- eyebrow -->
+    <div class="fade-up" style="margin-bottom:48px;">
+      <div style="display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);padding:7px 20px;border-radius:20px;margin-bottom:20px;">
+        <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#64B4FF;animation:pulse-ring 1.5s ease-out infinite;"></span>
+        FY2026 — SECTION 09
+      </div>
+      <h2 style="font-size:clamp(28px,3.5vw,44px);font-weight:900;letter-spacing:-0.02em;opacity:.75;margin:0;">第6期 — 最終目標</h2>
+    </div>
+
+    <!-- BIG 2 numbers -->
+    <div class="fade-up" style="display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:860px;margin:0 auto 48px;">
+
+      <!-- 売上高 -->
+      <div style="position:relative;">
+        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);border-radius:24px;padding:48px 36px;backdrop-filter:blur(4px);">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:16px;">売上高</div>
+          <div style="font-size:clamp(56px,7vw,96px);font-weight:900;letter-spacing:-0.04em;line-height:1;color:#fff;" class="glow-num">
+            1億<br><span style="font-size:.65em;color:#64B4FF;">3,579</span><span style="font-size:.28em;font-weight:400;color:rgba(255,255,255,0.6);vertical-align:middle;">万円</span>
+          </div>
+          <div style="margin-top:20px;display:inline-flex;align-items:center;gap:8px;background:rgba(26,91,166,0.4);border:1px solid rgba(100,180,255,0.3);border-radius:12px;padding:8px 18px;">
+            <span style="font-size:18px;font-weight:900;color:#64B4FF;">▲</span>
+            <span style="font-size:15px;font-weight:700;color:#64B4FF;">+4.4% vs 第5期実績</span>
+          </div>
+          <div style="margin-top:12px;font-size:12px;opacity:.5;letter-spacing:.04em;">第5期実績 13,006万円</div>
+        </div>
+      </div>
+
+      <!-- 営業利益 -->
+      <div style="position:relative;">
+        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(240,165,0,0.25);border-radius:24px;padding:48px 36px;backdrop-filter:blur(4px);">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:16px;">営業利益</div>
+          <div style="font-size:clamp(56px,7vw,96px);font-weight:900;letter-spacing:-0.04em;line-height:1;color:#fff;" class="glow-num">
+            4,293<span style="font-size:.28em;font-weight:400;color:rgba(255,255,255,0.6);vertical-align:middle;">万円</span>
+          </div>
+          <div style="margin-top:20px;display:inline-flex;align-items:center;gap:8px;background:rgba(240,165,0,0.2);border:1px solid rgba(240,165,0,0.35);border-radius:12px;padding:8px 18px;">
+            <span style="font-size:18px;font-weight:900;color:#F0A500;">▲</span>
+            <span style="font-size:15px;font-weight:700;color:#F0A500;">+45.2% vs 第5期実績</span>
+          </div>
+          <div style="margin-top:12px;font-size:12px;opacity:.5;letter-spacing:.04em;">第5期実績 2,956万円</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 月次目標 -->
+    <div class="fade-up" style="max-width:860px;margin:0 auto 48px;">
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:28px 36px;display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:.1em;opacity:.5;margin-bottom:6px;">月次売上 目標</div>
+          <div style="font-size:42px;font-weight:900;color:#64B4FF;letter-spacing:-0.03em;">1,200<span style="font-size:.45em;font-weight:400;opacity:.7;">万円</span></div>
+          <div style="font-size:11px;opacity:.5;margin-top:4px;">安定的に "戻す"</div>
+        </div>
+        <div style="width:1px;height:60px;background:rgba(255,255,255,0.15);flex-shrink:0;"></div>
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:.1em;opacity:.5;margin-bottom:6px;">月次売上総利益 目標</div>
+          <div style="font-size:42px;font-weight:900;color:#6EE7B7;letter-spacing:-0.03em;">987<span style="font-size:.45em;font-weight:400;opacity:.7;">万円</span></div>
+          <div style="font-size:11px;opacity:.5;margin-top:4px;">通期11,849万 ÷ 12ヶ月</div>
+        </div>
+        <div style="width:1px;height:60px;background:rgba(255,255,255,0.15);flex-shrink:0;"></div>
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:.1em;opacity:.5;margin-bottom:6px;">月次営業利益 目標</div>
+          <div style="font-size:42px;font-weight:900;color:#F0A500;letter-spacing:-0.03em;">358<span style="font-size:.45em;font-weight:400;opacity:.7;">万円</span></div>
+          <div style="font-size:11px;opacity:.5;margin-top:4px;">通期4,293万 ÷ 12ヶ月</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 一言メッセージ -->
+    <div class="fade-up">
+      <p style="font-size:16px;opacity:.7;font-weight:300;letter-spacing:.04em;max-width:600px;margin:0 auto;">
+        第5期の反省を糧に、AIO・外部施策・コンテンツの3軸で<br>第6期は確実に売上を伸ばす。
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- ======================== SECTION 10: MVP ======================== -->
+<section id="mvp" class="mvp-bg">
+  <div class="container">
+    <div class="section-header fade-up" style="text-align:center;max-width:500px;margin:0 auto 48px;">
+      <div class="section-tag accent">SECTION 10</div>
+      <h2>第5期 MVP</h2>
+      <p>最も売上を伸ばし、事業部を牽引したメンバー</p>
+      <div class="divider" style="margin:16px auto 0;background:var(--accent)"></div>
+    </div>
+
+    <div class="mvp-card fade-up" style="max-width:720px;">
+      <div class="mvp-award">🏆 5th Period MVP</div>
+      <div class="mvp-name">田中 莉奈</div>
+      <div class="mvp-sub">SS事業部 営業チーム</div>
+
+      <!-- 評価期間バッジ -->
+      <div style="display:inline-block;background:var(--blue-light);color:var(--blue-dark);font-size:11px;font-weight:700;padding:5px 14px;border-radius:10px;margin-top:16px;letter-spacing:.05em;">
+        評価期間：2025年10月〜2026年3月
+      </div>
+
+      <!-- グラフ -->
+      <div style="margin-top:24px;width:100%;">
+        <div style="font-size:12px;font-weight:700;color:var(--text-sub);letter-spacing:.06em;margin-bottom:10px;text-align:left;">📈 担当売上 推移（10月〜3月）</div>
+        <canvas id="mvpChart" height="100" style="width:100%;"></canvas>
+      </div>
+
+      <!-- 増加額ハイライト -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:24px;width:100%;">
+        <div style="background:#fff;border:2px solid var(--border);border-radius:14px;padding:18px;text-align:center;">
+          <div style="font-size:11px;font-weight:700;color:var(--text-sub);letter-spacing:.06em;margin-bottom:6px;">10月（スタート）</div>
+          <div style="font-size:26px;font-weight:900;color:var(--text);">267.7万</div>
+          <div style="font-size:11px;color:var(--text-sub);margin-top:4px;">ベースライン</div>
+        </div>
+        <div style="background:linear-gradient(135deg,#8B4513,var(--accent));border-radius:14px;padding:18px;text-align:center;color:#fff;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:-10px;right:-10px;font-size:60px;opacity:.1;font-weight:900;">+</div>
+          <div style="font-size:11px;font-weight:700;opacity:.8;letter-spacing:.06em;margin-bottom:6px;">増加額（10月→3月）</div>
+          <div style="font-size:32px;font-weight:900;letter-spacing:-0.02em;">+7.66万</div>
+          <div style="font-size:11px;margin-top:6px;opacity:.9;">目標20万に対し<br><strong>達成率38.3%</strong></div>
+        </div>
+        <div style="background:#fff;border:2px solid var(--border);border-radius:14px;padding:18px;text-align:center;">
+          <div style="font-size:11px;font-weight:700;color:var(--text-sub);letter-spacing:.06em;margin-bottom:6px;">3月（最終）</div>
+          <div style="font-size:26px;font-weight:900;color:var(--blue-dark);">275.4万</div>
+          <div style="font-size:11px;color:var(--text-sub);margin-top:4px;">目標287.7万まであと12.3万</div>
+        </div>
+      </div>
+
+      <!-- 目標ライン説明 -->
+      <div style="margin-top:16px;width:100%;background:var(--gray);border-radius:12px;padding:14px 18px;text-align:left;">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;row-gap:8px;">
+          <span style="font-size:12px;display:flex;align-items:center;gap:6px;"><span style="display:inline-block;width:24px;height:3px;background:var(--blue);border-radius:2px;"></span>実績</span>
+          <span style="font-size:12px;display:flex;align-items:center;gap:6px;"><span style="display:inline-block;width:24px;height:3px;background:var(--accent);border-radius:2px;background:repeating-linear-gradient(90deg,var(--accent) 0,var(--accent) 5px,transparent 5px,transparent 9px);"></span>目標ライン（10月+20万 = 287.7万）</span>
+          <span style="margin-left:auto;font-size:12px;color:var(--red-dark);font-weight:700;">目標まであと12.3万（達成率38.3%）</span>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;font-size:12px;color:var(--text-sub);line-height:1.7;text-align:left;">
+        10月267.7万を起点に6ヶ月で275.4万へ。目標の+20万（287.7万）まであと<strong>12.3万</strong>。第6期での達成に期待。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>H2technology株式会社 | 経営報告会資料 2026年度 第6期 | Confidential</p>
+</footer>
+
+<script>
+// ===== INTERSECTION OBSERVER =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // progress bars
+      e.target.querySelectorAll('.progress-fill[data-width]').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+      // compare bars
+      e.target.querySelectorAll('.compare-bar-actual[data-width]').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// ===== COUNTER ANIMATION =====
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const duration = 1400;
+  const start = performance.now();
+  function step(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target).toLocaleString();
+    if (progress < 1) requestAnimationFrame(step);
+    else el.textContent = target.toLocaleString();
+  }
+  requestAnimationFrame(step);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.counter').forEach(animateCounter);
+      counterObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.kpi-card').forEach(el => counterObserver.observe(el));
+
+// ===== PARTICLES =====
+function createParticles(containerId, count, colors) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 1;
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const delay = Math.random() * 6;
+    const duration = 4 + Math.random() * 8;
+    p.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;top:${Math.random()*100}%;
+      background:${color};
+      animation:particle-float ${duration}s ease-in-out infinite ${delay}s;
+      opacity:${0.2 + Math.random()*0.5};
+    `;
+    el.appendChild(p);
+  }
+}
+createParticles('particles01', 30, ['rgba(100,180,255,0.6)','rgba(255,255,255,0.4)','rgba(26,91,166,0.8)']);
+createParticles('particles02', 30, ['rgba(240,165,0,0.5)','rgba(255,255,255,0.3)','rgba(200,120,0,0.6)']);
+createParticles('particles03', 30, ['rgba(110,231,183,0.5)','rgba(255,255,255,0.3)','rgba(64,145,108,0.7)']);
+
+// ===== AI PLATFORM TAB SWITCHER =====
+function switchAI(platform) {
+  ['chatgpt','gemini','claude'].forEach(p => {
+    document.getElementById('mock-'+p).style.display = p===platform ? 'block' : 'none';
+    const tab = document.getElementById('tab-'+p);
+    const colors = {chatgpt:'#10A37F', gemini:'#4285F4', claude:'#DA7756'};
+    tab.style.borderBottom = p===platform ? `3px solid ${colors[p]}` : '3px solid transparent';
+    tab.style.color = p===platform ? colors[p] : '#888';
+  });
+}
+
+const BLUE = '#1A5BA6';
+const RED = '#C0392B';
+const GRAY = '#AAAAAA';
+const BLUE_LIGHT = 'rgba(26,91,166,0.15)';
+const RED_LIGHT = 'rgba(192,57,43,0.15)';
+
+const months = ['4月','5月','6月','7月','8月','9月','10月','11月','12月','1月','2月','3月'];
+
+// Monthly Chart
+const monthlyBudget = [1120,1136,1153,1170,1188,1207,1226,1245,1265,1286,1306,1328];
+const monthlyActual = [1153,1215,1169,1200,1087,1139,1061,1047,1031,974,982,950];
+const monthlyPrev   = [1167,1183,1199,1199,1348,1280,1234,1186,1246,1113,1149,1097]; // 前年度実績（推定分布）
+
+new Chart(document.getElementById('monthlyChart'), {
+  type: 'bar',
+  data: {
+    labels: months,
+    datasets: [
+      {
+        label: '予算', data: monthlyBudget, backgroundColor: BLUE_LIGHT,
+        borderColor: BLUE, borderWidth: 2, borderRadius: 4, barPercentage: 0.55
+      },
+      {
+        label: '実績', data: monthlyActual, backgroundColor: RED_LIGHT,
+        borderColor: RED, borderWidth: 2, borderRadius: 4, barPercentage: 0.55
+      },
+      {
+        label: '前年度実績', data: monthlyPrev, type: 'line',
+        borderColor: GRAY, borderWidth: 2, pointRadius: 3,
+        pointBackgroundColor: GRAY, fill: false, tension: 0.3, yAxisID: 'y'
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString()}万円`
+        }
+      }
+    },
+    scales: {
+      y: {
+        min: 800, max: 1500,
+        ticks: { callback: v => v + '万', font: { size: 11 } },
+        grid: { color: 'rgba(0,0,0,0.05)' }
+      },
+      x: { ticks: { font: { size: 12 } }, grid: { display: false } }
+    }
+  }
+});
+
+// Quarterly Chart
+const quarters = ['1Q（4-6月）','2Q（7-9月）','3Q（10-12月）','4Q（1-3月）'];
+const qBudget = [3409, 3565, 3736, 3920];
+const qActual = [3522, 3425, 3109, 2716];
+
+new Chart(document.getElementById('quarterlyChart'), {
+  type: 'bar',
+  data: {
+    labels: quarters,
+    datasets: [
+      {
+        label: '予算', data: qBudget, backgroundColor: BLUE_LIGHT,
+        borderColor: BLUE, borderWidth: 2, borderRadius: 6, barPercentage: 0.6
+      },
+      {
+        label: '実績', data: qActual, backgroundColor: RED_LIGHT,
+        borderColor: RED, borderWidth: 2, borderRadius: 6, barPercentage: 0.6
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString()}万円`
+        }
+      }
+    },
+    scales: {
+      y: {
+        ticks: { callback: v => v + '万', font: { size: 11 } },
+        grid: { color: 'rgba(0,0,0,0.05)' }
+      },
+      x: { ticks: { font: { size: 12 } }, grid: { display: false } }
+    }
+  }
+});
+
+// MVP Chart（10月〜3月・目標ライン付き）
+new Chart(document.getElementById('mvpChart'), {
+  type: 'line',
+  data: {
+    labels: ['10月','11月','12月','1月','2月','3月'],
+    datasets: [
+      {
+        label: '実績',
+        data: [267.7, 254.8, 260.5, 262.3, 269.1, 275.4],
+        borderColor: '#1A5BA6',
+        backgroundColor: 'rgba(26,91,166,0.10)',
+        borderWidth: 3,
+        pointBackgroundColor: '#1A5BA6',
+        pointRadius: 6,
+        pointHoverRadius: 8,
+        fill: true,
+        tension: 0.3,
+        order: 1
+      },
+      {
+        label: '目標ライン（+20万）',
+        data: [267.7, 267.7, 267.7, 267.7, 267.7, 287.7],
+        borderColor: '#F0A500',
+        backgroundColor: 'transparent',
+        borderWidth: 2,
+        borderDash: [6, 4],
+        pointRadius: [0,0,0,0,0,6],
+        pointBackgroundColor: '#F0A500',
+        fill: false,
+        tension: 0,
+        order: 2
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y}万円` } }
+    },
+    scales: {
+      y: {
+        min: 245, max: 295,
+        ticks: { callback: v => v + '万', font: { size: 11 } },
+        grid: { color: 'rgba(0,0,0,0.05)' }
+      },
+      x: { ticks: { font: { size: 12 } }, grid: { display: false } }
+    }
+  }
+});
+
+const fy5Monthly = [1153,1215,1169,1200,1087,1139,1061,1047,1031,974,982,950];
+// 第6期月次予算（事業部予算計画.xlsxより）
+const fy6Plan = [991,991,1021,1012,1023,1115,1123,1140,1178,1186,1205,1594];
+
+new Chart(document.getElementById('growthChart'), {
+  type: 'line',
+  data: {
+    labels: months,
+    datasets: [
+      {
+        label: '第5期実績', data: fy5Monthly,
+        borderColor: RED, backgroundColor: RED_LIGHT,
+        borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: RED,
+        fill: true, tension: 0.35
+      },
+      {
+        label: '第6期予算（計画）', data: fy6Plan,
+        borderColor: BLUE, backgroundColor: BLUE_LIGHT,
+        borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: BLUE,
+        fill: true, tension: 0.35, borderDash: [6,3]
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString()}万円`
+        }
+      }
+    },
+    scales: {
+      y: {
+        min: 850, max: 1700,
+        ticks: { callback: v => v + '万', font: { size: 11 } },
+        grid: { color: 'rgba(0,0,0,0.05)' }
+      },
+      x: { ticks: { font: { size: 12 } }, grid: { display: false } }
+    }
+  }
+});
+</script>
+</body>
+</html>
